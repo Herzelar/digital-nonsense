@@ -240,3 +240,286 @@
 @media(max-width:780px){.tool-catalog-intro{align-items:flex-start;padding:20px;}.tool-card-visual{height:165px;}}
 @media(max-width:560px){.tool-catalog-intro{gap:13px;padding:17px;}.tool-catalog-stat{flex-basis:84px;gap:7px;padding:10px;}.tool-catalog-stat strong{font-size:24px;}.tool-catalog-stat span{font-size:7px;}.tool-catalog-stat i{display:none;}.tool-catalog-intro p{font-size:10px;}.tool-card-content{padding:16px;}.tool-card-visual{height:158px;}.tool-description{min-height:0;}}
 @media(prefers-reduced-motion:reduce){.tool-card,.tool-brand-mark,.tool-visit-button{transition:none!important;}}
+
+/* =========================================================
+   DIGITAL NONSENSE — TYPOGRAPHY & MOBILE POLISH / RELEASE 1.5
+   A readability pass across every section, with extra care
+   for small screens and touch interaction.
+   ========================================================= */
+
+/* Global rhythm */
+body{font-size:16px;line-height:1.62;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.site-shell{width:min(1200px,calc(100% - 52px))}
+
+/* Header and navigation */
+.brand-copy strong{font-size:12px}
+.brand-copy small{font-size:10px}
+.primary-nav a{font-size:13px}
+.icon-link{width:40px;height:40px}
+.saved-count{font-size:10px;min-width:18px;height:18px}
+.button{font-size:13px}
+.button-small{font-size:12px}
+.mobile-menu-toggle{width:44px;height:44px}
+
+/* Shared labels, headings and body copy */
+.eyebrow{font-size:11px}
+.hero-copy>p{font-size:16px}
+.hero-meta{font-size:11px}
+.console-label,.live-dot,.idea-preview-head,.console-bottom{font-size:10px}
+.console-title{font-size:26px}
+.console-description{font-size:12px}
+.idea-preview h3{font-size:15px}
+.idea-preview p{font-size:11px}
+.section-heading h2{font-size:27px}
+.section-heading p{font-size:13px}
+.text-link{font-size:12px}
+.page-heading h1{font-size:clamp(38px,5vw,56px)}
+.page-heading p{font-size:15px}
+
+/* Shared cards */
+.tag{font-size:10px;padding:6px 9px}
+.status{font-size:10px}
+.card h3{font-size:17px}
+.card p{font-size:12px;line-height:1.75}
+.card-meta{font-size:10px}
+.card-action{font-size:11px}
+.save-button{width:34px;height:34px;font-size:17px}
+.feature-strip h2{font-size:21px}
+.feature-strip p{font-size:12px}
+
+/* Catalog controls */
+.search-wrap input{height:48px;font-size:14px}
+.filter-chip{min-height:40px;padding-inline:14px;font-size:11px}
+.results-line{font-size:11px}
+.empty-state h3{font-size:17px}
+.empty-state p{font-size:12px}
+.small-button{font-size:11px;min-height:38px}
+
+/* Experiment cards */
+.project-status{font-size:9px}
+.project-visual-bottom{font-size:8px}
+.project-date{font-size:10px}
+.project-card-content h3{font-size:19px}
+.project-description{font-size:12px;line-height:1.75}
+.project-tool{font-size:9px;padding:6px 9px}
+.project-launch{font-size:11px;min-height:43px}
+.project-details{font-size:10px}
+
+/* Prompt library */
+.prompt-guide-copy strong{font-size:12px}
+.prompt-guide-copy span{font-size:11px}
+.prompt-guide-mark{font-size:9px}
+.prompt-model{font-size:10px}
+.prompt-card-v2 h3{font-size:18px}
+.prompt-card-v2 .prompt-description{font-size:12px;line-height:1.7}
+.prompt-card-v2 .prompt-text{font-size:12px;line-height:1.75}
+.prompt-variables-label{font-size:9px}
+.prompt-variable{font-size:9px;padding:5px 8px}
+.prompt-expand{font-size:11px;min-height:40px}
+.prompt-copy{font-size:11px;min-height:40px}
+.prompt-card-overline{font-size:9px}
+.prompt-text-heading{font-size:9px}
+
+/* AI tools */
+.tool-catalog-overline{font-size:9px}
+.tool-catalog-intro h2{font-size:clamp(21px,2.5vw,27px)}
+.tool-catalog-intro p{font-size:12px}
+.tool-catalog-stat span{font-size:9px}
+.tool-card-index{font-size:9px}
+.tool-card-visual-label{font-size:8px}
+.tool-card-visual-bottom{font-size:8px}
+.tool-use-label{font-size:9px}
+.tool-card-v2 h3{font-size:20px}
+.tool-description{font-size:12px;line-height:1.75}
+.tool-focus{font-size:11px;line-height:1.65}
+.tool-tasks-label{font-size:8px}
+.tool-task{font-size:9px;padding:6px 8px}
+.tool-visit-button{font-size:11px;min-height:44px}
+
+/* Articles, about, footer and status messages */
+.article-card h2{font-size:27px}
+.article-card h3{font-size:18px}
+.article-card p,.article-card li{font-size:13px;line-height:1.85}
+.article-aside h3{font-size:15px}
+.article-aside p{font-size:12px}
+.note-meta{font-size:11px}
+.about-panel h2{font-size:22px}
+.about-panel p{font-size:13px}
+.principle strong{font-size:12px}
+.principle span{font-size:11px}
+.site-footer{font-size:11px}
+.footer-brand{font-size:11px}
+.toast{font-size:12px}
+
+/* Tablet layout */
+@media(max-width:1000px){
+  .site-shell{width:min(100% - 40px,1200px)}
+  .primary-nav{gap:13px}
+  .primary-nav a{font-size:12px}
+  .hero{gap:28px}
+}
+
+/* Mobile navigation and tablet ergonomics */
+@media(max-width:780px){
+  .site-header{position:relative;min-height:76px;height:auto;gap:12px}
+  .primary-nav{top:calc(100% + 8px);left:0;right:0;max-height:calc(100vh - 112px);overflow:auto;padding:10px;border:1px solid rgba(160,190,230,.18);background:rgba(15,27,46,.98);backdrop-filter:blur(18px)}
+  .primary-nav a{min-height:46px;display:flex;align-items:center;padding:12px 14px;font-size:14px}
+  .mobile-menu-toggle{flex:0 0 44px}
+  .header-actions{gap:9px}
+  .icon-link{width:42px;height:42px}
+  .site-footer{padding:24px 0;gap:10px}
+  .article-layout{gap:18px}
+}
+
+/* Phone layout */
+@media(max-width:560px){
+  body{font-size:16px;line-height:1.65}
+  .site-shell{width:calc(100% - 32px)}
+  .site-header{min-height:72px;gap:8px}
+  .brand{gap:8px;min-width:0}
+  .brand-mark{width:36px;height:36px;flex:0 0 36px;font-size:22px}
+  .brand-copy strong{font-size:10.5px;letter-spacing:.095em}
+  .brand-copy small{font-size:8.5px;letter-spacing:.13em}
+  .mobile-menu-toggle{width:42px;height:42px;flex-basis:42px;padding:9px}
+  .header-actions{gap:7px}
+  .icon-link{width:40px;height:40px;font-size:22px}
+  .header-actions .button-telegram{display:inline-flex;min-height:38px;padding:0 10px;font-size:10px;gap:5px}
+  .saved-count{right:-4px;top:-4px}
+
+  .page{padding:34px 0 52px}
+  .page-heading{padding:10px 0 22px}
+  .page-heading h1{font-size:clamp(36px,9.5vw,43px);line-height:1.07;letter-spacing:-.055em}
+  .page-heading p{font-size:14px;line-height:1.75}
+  .eyebrow{font-size:9px;letter-spacing:.13em}
+  .section-heading{align-items:flex-start;flex-wrap:wrap;gap:9px}
+  .section-heading h2{font-size:23px}
+  .section-heading p{font-size:12px;line-height:1.7}
+  .text-link{font-size:11px}
+  .grid{grid-template-columns:1fr;gap:16px}
+
+  .hero-v2{padding-top:25px}
+  .hero-v2 h1{font-size:clamp(40px,10.5vw,50px);line-height:1.07}
+  .hero-v2 .eyebrow{font-size:9px}
+  .hero-live-pill{font-size:9px}
+  .hero-v2 .hero-copy>p{font-size:14px;line-height:1.75}
+  .hero-v2 .button{min-height:46px;padding-inline:14px;font-size:11px}
+  .hero-art-v2{min-height:345px}
+  .hero-window{width:calc(100% - 14px)}
+  .hero-window-content{padding:20px 18px}
+  .hero-window-content h2{font-size:22px}
+  .hero-window-content p{font-size:11px;line-height:1.65}
+  .window-overline,.window-project-status,.window-category{font-size:9px}
+  .window-project-link{font-size:11px}
+  .hero-window-footer{font-size:8px}
+  .hero-float-card{padding:9px 10px}
+  .hero-float-card strong{font-size:9px}
+  .hero-float-card small{font-size:8px}
+  .hero-metrics{gap:7px;padding:13px 10px}
+  .metric-value{font-size:20px}
+  .metric-copy strong{font-size:9px}
+  .metric-copy small{font-size:8px;line-height:1.35}
+  .home-section .section-heading h2{font-size:23px}
+  .home-section .section-heading p{font-size:11px}
+  .home-page .section-heading .text-link{font-size:10px}
+
+  .card-visual{height:170px}
+  .card-body{padding:18px}
+  .card h3{font-size:18px}
+  .card p{font-size:13px;line-height:1.7}
+  .tag{font-size:10px}
+  .card-meta,.status{font-size:10px}
+  .card-action{font-size:11px}
+  .save-button{width:40px;height:40px;font-size:18px}
+
+  .catalog-toolbar{gap:12px;margin:18px 0 17px}
+  .search-wrap{flex-basis:100%;min-width:0;width:100%}
+  .search-wrap input{height:50px;padding-left:43px;font-size:16px}
+  .filter-list{width:calc(100vw - 32px);max-width:calc(100vw - 32px);gap:8px;padding:1px 1px 7px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filter-list::-webkit-scrollbar{display:none}
+  .filter-chip{min-height:42px;padding:0 14px;font-size:12px;flex:0 0 auto}
+  .results-line{align-items:flex-start;flex-wrap:wrap;font-size:11px;line-height:1.5}
+
+  .project-visual{height:185px}
+  .project-card-content{padding:18px}
+  .project-card-content h3{font-size:19px}
+  .project-description{font-size:13px;line-height:1.7}
+  .project-tool{font-size:10px}
+  .project-launch{min-height:46px;font-size:12px}
+  .project-details{font-size:11px}
+  .project-save{width:40px;height:40px}
+
+  .prompt-guide{padding:15px;gap:12px}
+  .prompt-guide-icon{width:38px;height:38px;flex-basis:38px;font-size:19px}
+  .prompt-guide-copy strong{font-size:12px}
+  .prompt-guide-copy span{font-size:11px;line-height:1.6}
+  .prompt-card-v2 .prompt-card-head{padding:15px 16px 0}
+  .prompt-card-content{padding:12px 16px 16px}
+  .prompt-card-v2 h3{font-size:19px}
+  .prompt-card-v2 .prompt-description{font-size:13px;line-height:1.65}
+  .prompt-card-v2 .prompt-text{font-size:12.5px;line-height:1.7;max-height:145px}
+  .prompt-text-heading,.prompt-card-overline{font-size:9px}
+  .prompt-variables-label{font-size:9px}
+  .prompt-variable{font-size:10px}
+  .prompt-card-bottom{gap:9px;flex-wrap:wrap}
+  .prompt-expand{min-height:44px;font-size:12px}
+  .prompt-copy{min-height:44px;padding-inline:12px;font-size:11px}
+  .prompt-card-v2 .save-button{width:40px;height:40px;flex-basis:40px}
+
+  .tool-catalog-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:18px}
+  .tool-catalog-intro h2{font-size:21px;line-height:1.25}
+  .tool-catalog-intro p{font-size:12px;line-height:1.7}
+  .tool-catalog-stat{min-width:88px;flex-basis:auto;gap:6px;padding:10px}
+  .tool-catalog-stat strong{font-size:24px}
+  .tool-catalog-stat span{font-size:9px;line-height:1.35}
+  .tool-card-visual{height:165px}
+  .tool-card-content{padding:18px}
+  .tool-card-v2 h3{font-size:21px}
+  .tool-description{font-size:13px;line-height:1.7}
+  .tool-focus{font-size:12px;line-height:1.6}
+  .tool-task{font-size:10px}
+  .tool-visit-button{min-height:46px;font-size:12px}
+  .tool-save{width:40px;height:40px}
+
+  .article-card{padding:21px}
+  .article-card h2{font-size:24px}
+  .article-card h3{font-size:18px}
+  .article-card p,.article-card li{font-size:14px;line-height:1.8}
+  .article-aside h3{font-size:16px}
+  .article-aside p{font-size:13px}
+  .about-panel{padding:21px}
+  .about-panel h2{font-size:21px}
+  .about-panel p{font-size:14px;line-height:1.8}
+  .principle strong{font-size:13px}
+  .principle span{font-size:12px;line-height:1.6}
+  .site-footer{font-size:12px;line-height:1.6}
+  .footer-brand{font-size:11px}
+  .toast{left:16px;right:16px;bottom:16px;width:auto;transform:translateY(18px);text-align:center;font-size:13px}
+  .toast.show{transform:translateY(0)}
+}
+
+/* Very narrow phones: keep the header from overflowing. */
+@media(max-width:390px){
+  .site-shell{width:calc(100% - 28px)}
+  .brand-copy strong{font-size:9.5px;letter-spacing:.075em}
+  .brand-copy small{font-size:8px}
+  .header-actions .button-telegram{display:none}
+  .filter-list{width:calc(100vw - 28px);max-width:calc(100vw - 28px)}
+  .hero-float-card{display:none}
+  .hero-art-v2{min-height:315px}
+  .tool-catalog-intro{grid-template-columns:1fr}
+  .tool-catalog-stat{width:max-content;min-width:110px}
+}
+
+/* Touch devices: enlarge interactive targets and avoid hover-only feedback. */
+@media(hover:none), (pointer:coarse){
+  .filter-chip{min-height:44px}
+  .save-button{min-width:40px;min-height:40px}
+  .prompt-expand,.prompt-copy,.project-launch,.tool-visit-button{min-height:44px}
+  .card:hover,.home-page .card:hover{transform:none}
+  .button:hover,.project-launch:hover,.tool-visit-button:hover{transform:none}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .hero-float-card{animation:none!important}
+  .card,.button,.project-launch,.tool-visit-button{transition:none!important}
+}
