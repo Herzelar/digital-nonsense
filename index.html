@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Цифровое баловство — лаборатория цифровых экспериментов. Сайты, ИИ-инструменты, промпты и творческие проекты.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Цифровое баловство — лаборатория цифровых экспериментов">
+  <meta property="og:description" content="Проверяем, что можно натворить с помощью ИИ. Сайты, приложения, промпты и эксперименты.">
+  <meta property="og:image" content="assets/og-cover.png">
+  <title>Цифровое баловство — лаборатория цифровых экспериментов</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="#/" aria-label="Цифровое баловство — главная">
+        <span class="brand-mark"><span>✳</span></span>
+        <span class="brand-copy"><strong>ЦИФРОВОЕ БАЛОВСТВО</strong><small>DIGITAL PLAYGROUND</small></span>
+      </a>
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Открыть меню"><span></span><span></span></button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Основная навигация">
+        <a href="#/" data-nav="home">Главная</a>
+        <a href="#/experiments" data-nav="experiments">Эксперименты</a>
+        <a href="#/prompts" data-nav="prompts">Промпты</a>
+        <a href="#/tools" data-nav="tools">ИИ-инструменты</a>
+        <a href="#/notes" data-nav="notes">Заметки</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-link saved-link" href="#/saved" aria-label="Избранное" title="Избранное">♡<span class="saved-count" id="saved-count">0</span></a>
+        <a class="button button-small button-telegram" href="https://t.me/digital_nonsense" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main id="app" tabindex="-1">
+      <div class="loading-state"><span class="spinner"></span><span>Готовим цифровое баловство…</span></div>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="#/">✳ ЦИФРОВОЕ БАЛОВСТВО</a>
+      <span>Немного ИИ. Много любопытства. Ноль скуки.</span>
+      <a href="#/about">О проекте</a>
+      <a href="https://t.me/digital_nonsense" target="_blank" rel="noopener noreferrer">Наш Telegram ↗</a>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
