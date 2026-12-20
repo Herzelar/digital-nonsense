@@ -13,6 +13,31 @@
   if (Array.isArray(DATA.experiments) && !DATA.experiments.some(item => item.id === NEON_OVERDRIVE_EXPERIMENT.id)) {
     DATA.experiments.push(NEON_OVERDRIVE_EXPERIMENT);
   }
+  // История создания NEON OVERDRIVE добавляется отдельно, чтобы не перезаписывать пользовательский data.js.
+  const NEON_OVERDRIVE_NOTE = {
+    id: 'neon-overdrive-story',
+    title: 'NEON OVERDRIVE: как мы собрали киберпанк-фестиваль в Bolt',
+    category: 'История создания', date: '2026-12-21', readTime: '4 минуты',
+    description: 'От подробного промпта в Bolt до опубликованного лендинга с неоновым интерфейсом, программой, билетами и обратным отсчётом.',
+    body: [
+      {type: 'p', text: 'NEON OVERDRIVE — второй публичный эксперимент «Цифрового баловства». Это вымышленный киберпанк-фестиваль, для которого мы сделали полноценный промо-сайт. Задача была не просто получить красивую картинку, а собрать одностраничный лендинг с несколькими полноценными сценариями взаимодействия.'},
+      {type: 'h', text: 'Сначала задали атмосферу и визуальный язык'},
+      {type: 'p', text: 'Работу начали в Bolt с подробного промпта. В нём сразу обозначили настроение проекта: глубокий чёрный и тёмно-синий фон, кислотно-голубой #00f3ff и малиновый #ff0055, стеклянная полупрозрачная шапка, глитч-эффект в заголовке и анимированная сетка на первом экране. Такой набор ограничений помогает ИИ не гадать, каким должен быть сайт, а двигаться в заданном направлении.'},
+      {type: 'h', text: 'Что попросили собрать в лендинге'},
+      {type: 'p', text: 'В структуру вошли первый экран с интерактивным 3D-наклоном, блок хедлайнеров и программы, вертикальное расписание, а также три тарифа билетов — Standard, VIP и Cyber-Pass. Для бронирования предусмотрели интерактивное модальное окно, а для появления блоков при прокрутке — плавные анимации. Весь интерфейс попросили сделать на русском языке.'},
+      {type: 'h', text: 'От Bolt — к собственной публикации'},
+      {type: 'p', text: 'После генерации проект скачали из Bolt. Затем с помощью ChatGPT подготовили его к публикации, загрузили в GitHub и включили GitHub Pages. В итоге отдельный эксперимент получил собственный публичный адрес: сайт можно открыть в браузере и посмотреть как самостоятельный продукт, а не только как макет из конструктора.'},
+      {type: 'h', text: 'Потом добавили обратный отсчёт'},
+      {type: 'p', text: 'На следующем этапе мы не переделывали весь лендинг, а дали Bolt короткое дополнительное задание: добавить на первый экран таймер с днями, часами, минутами и секундами до 18 июля 2027 года. Это хороший пример итеративной работы с ИИ: сначала собираем основу, затем точечно добавляем функцию, которая делает страницу живее.'},
+      {type: 'h', text: 'Что показывает этот эксперимент'},
+      {type: 'p', text: 'Качественный запрос для сайта описывает не только цвета и настроение. Он задаёт структуру страницы, элементы интерфейса, поведение кнопок, анимации и адаптивность. А после первой генерации проект можно развивать небольшими шагами: скачать исходники, проверить результат, добавить нужную функцию и опубликовать собственную версию.'},
+      {type: 'p', text: 'Небольшой нюанс концепции: в названии фестиваля сохранён 2026 год, а обратный отсчёт настроен на 18 июля 2027 года. Это вымышленный демонстрационный проект, а не анонс реального мероприятия; при адаптации промпта под настоящее событие год и дату нужно согласовать.'}
+    ],
+    url: 'https://herzelar.github.io/neon-overdrive/'
+  };
+  if (Array.isArray(DATA.notes) && !DATA.notes.some(item => item.id === NEON_OVERDRIVE_NOTE.id)) {
+    DATA.notes.unshift(NEON_OVERDRIVE_NOTE);
+  }
   // Дополнительная редакционная подборка. data.js остаётся главным источником пользовательских записей.
   const PROMPT_LIBRARY_ADDON = [
     {id:'landing-page-copy',title:'Тексты для продающего лендинга',category:'Создание сайтов',model:'Универсальный',level:'Средний',description:'Готовит структуру и тексты посадочной страницы без выдуманных преимуществ.',body:`Ты — UX-редактор и специалист по конверсионным текстам. Подготовь содержание лендинга для продукта или услуги.
@@ -702,11 +727,21 @@
   function formatDate(date){if(!date)return 'Без даты';const d=new Date(date+'T12:00:00');return d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})}
   function emptyState(icon,title,desc){return `<div class="empty-state"><div class="empty-icon">${icon}</div><h3>${title}</h3><p>${desc}</p></div>`}
   function pluralRu(value, one, few, many){const n=Math.abs(value)%100;const last=n%10;if(n>10&&n<20)return many;if(last>1&&last<5)return few;if(last===1)return one;return many}
+  function newestFirst(items){
+    return [...(Array.isArray(items)?items:[])].sort((a,b)=>{
+      const byDate=String(b.date||'').localeCompare(String(a.date||''));
+      if(byDate)return byDate;
+      const numberA=Number(String(a.number||'').replace(/\D/g,''))||0;
+      const numberB=Number(String(b.number||'').replace(/\D/g,''))||0;
+      return numberB-numberA;
+    });
+  }
   function home(){
     activeNav('home');
-    const featured=DATA.experiments.slice(0,3);
+    const latestExperiments=newestFirst(DATA.experiments);
+    const featured=latestExperiments.slice(0,3);
     const prompts=DATA.prompts.slice(0,3);
-    const primary=DATA.experiments.find(x=>x.featured)||DATA.experiments[0];
+    const primary=latestExperiments[0]||null;
     const projectTitle=primary?esc(primary.title):'Первый цифровой эксперимент';
     const projectDescription=primary?esc(primary.description):'Небольшие идеи, которые превращаются в работающие проекты.';
     const projectNumber=primary?esc(primary.number):'001';
@@ -787,7 +822,7 @@
 
       <section class="section home-section">
         <div class="section-heading"><div><span class="eyebrow">Заметки из лаборатории</span><h2>Что узнали по пути</h2><p>Истории создания, инструкции и выводы из реальных экспериментов.</p></div><a class="text-link" href="#/notes">Все заметки <span aria-hidden="true">↗</span></a></div>
-        <div class="grid">${DATA.notes.slice(0,3).map(noteCard).join('')}</div>
+        <div class="grid">${newestFirst(DATA.notes).slice(0,3).map(noteCard).join('')}</div>
       </section>
 
       <section class="feature-strip feature-strip-v2"><div class="feature-icon">✳</div><div class="feature-copy"><span class="feature-kicker">ЕСТЬ ИДЕЯ?</span><h2>Давай проверим её вместе.</h2><p>Подписывайся на Telegram: там появляются новые эксперименты, закулисье разработки и идеи, которые ещё только ждут своего часа.</p></div><a class="button button-small" href="https://t.me/digital_nonsense" target="_blank" rel="noopener noreferrer">Перейти в канал <span aria-hidden="true">↗</span></a></section>
@@ -852,7 +887,7 @@
       <div class="prompt-library-tools"><div><strong>${DATA.prompts.length} готовых шаблонов</strong><span>Подборка для работы, творчества и экспериментов</span></div><button class="small-button" type="button" data-prompt-random>🎲 Случайный промпт</button></div>
       ${promptStudio()}`;
   }
-  function catalogPage(type){const configs={experiments:{key:'experiments',kicker:'01 / Практика',title:'Эксперименты',desc:'Сайты, генераторы, мини-приложения и другие проекты. Здесь идеи превращаются в работающие штуки.',items:DATA.experiments,cats:['Все','Сайты','Веб-приложения','Генераторы','Игры','Видео и изображения','Другие'],render:experimentCard,search:'Найти эксперимент…'},prompts:{key:'prompts',kicker:'02 / В помощь',title:'Библиотека промптов',desc:'Готовые запросы и инструменты, которые помогают быстрее получать от ИИ полезный и предсказуемый результат.',items:DATA.prompts,cats:['Все','Избранное',...Array.from(new Set(DATA.prompts.map(x=>x.category).filter(Boolean)))],render:promptCard,search:'Найти промпт…',intro:promptCatalogIntro()},tools:{key:'tools',kicker:'03 / Арсенал',title:'ИИ-инструменты',desc:'Сервисы, которые помогают придумывать, создавать и проверять цифровые проекты. Здесь собраны инструменты, которые мы используем и постепенно тестируем в лаборатории.',items:DATA.tools,cats:['Все',...Array.from(new Set(DATA.tools.map(x=>x.category).filter(Boolean)))],render:toolCard,search:'Найти инструмент…',intro:`<div class="tool-catalog-intro"><div class="tool-catalog-intro-copy"><span class="tool-catalog-overline">DIGITAL PLAYGROUND / TOOLKIT</span><h2>Не коллекционируем сервисы — ищем полезные инструменты.</h2><p>В каталоге — нейросети и платформы, которые помогают превращать идеи в реальные цифровые проекты. Добавляем новые сервисы по мере знакомства и экспериментов.</p></div><div class="tool-catalog-stat"><strong>${String(DATA.tools.length).padStart(2,'0')}</strong><span>инструмента<br>в каталоге</span><i>✳</i></div></div>${toolTaskFinder()}`},notes:{key:'notes',kicker:'04 / Заметки из лаборатории',title:'Заметки и разборы',desc:'Истории создания, инструкции, наблюдения и практические выводы из цифровых экспериментов.',items:DATA.notes,cats:['Все','История создания','Инструкции','Разборы','Личный опыт'],render:noteCard,search:'Найти заметку…'}};
+  function catalogPage(type){const configs={experiments:{key:'experiments',kicker:'01 / Практика',title:'Эксперименты',desc:'Сайты, генераторы, мини-приложения и другие проекты. Здесь идеи превращаются в работающие штуки.',items:DATA.experiments,cats:['Все','Сайты','Веб-приложения','Генераторы','Игры','Видео и изображения','Другие'],render:experimentCard,search:'Найти эксперимент…'},prompts:{key:'prompts',kicker:'02 / В помощь',title:'Библиотека промптов',desc:'Готовые запросы и инструменты, которые помогают быстрее получать от ИИ полезный и предсказуемый результат.',items:DATA.prompts,cats:['Все','Избранное',...Array.from(new Set(DATA.prompts.map(x=>x.category).filter(Boolean)))],render:promptCard,search:'Найти промпт…',intro:promptCatalogIntro()},tools:{key:'tools',kicker:'03 / Арсенал',title:'ИИ-инструменты',desc:'Сервисы, которые помогают придумывать, создавать и проверять цифровые проекты. Здесь собраны инструменты, которые мы используем и постепенно тестируем в лаборатории.',items:DATA.tools,cats:['Все',...Array.from(new Set(DATA.tools.map(x=>x.category).filter(Boolean)))],render:toolCard,search:'Найти инструмент…',intro:`<div class="tool-catalog-intro"><div class="tool-catalog-intro-copy"><span class="tool-catalog-overline">DIGITAL PLAYGROUND / TOOLKIT</span><h2>Не коллекционируем сервисы — ищем полезные инструменты.</h2><p>В каталоге — нейросети и платформы, которые помогают превращать идеи в реальные цифровые проекты. Добавляем новые сервисы по мере знакомства и экспериментов.</p></div><div class="tool-catalog-stat"><strong>${String(DATA.tools.length).padStart(2,'0')}</strong><span>инструмента<br>в каталоге</span><i>✳</i></div></div>${toolTaskFinder()}`},notes:{key:'notes',kicker:'04 / Заметки из лаборатории',title:'Заметки и разборы',desc:'Истории создания, инструкции, наблюдения и практические выводы из цифровых экспериментов.',items:newestFirst(DATA.notes),cats:['Все','История создания','Инструкции','Разборы','Личный опыт'],render:noteCard,search:'Найти заметку…'}};
     const c=configs[type];activeNav(c.key);const cards=c.items.map(c.render).join('');return pageFrame(c.kicker,c.title,c.desc,`${c.intro||''}<div class="catalog-toolbar"><label class="search-wrap"><span class="search-icon">⌕</span><input id="catalog-search" type="search" placeholder="${c.search}" autocomplete="off" aria-label="Поиск"></label><div class="filter-list" id="catalog-filters">${c.cats.map((x,i)=>`<button class="filter-chip ${i===0?'active':''}" data-filter="${esc(x)}">${esc(x)}</button>`).join('')}</div></div><div class="results-line"><span id="results-count">Найдено: ${c.items.length}</span><span>${type==='prompts'?'Ищем по названию, описанию и содержанию':'Каталог обновляется'}</span></div><div class="grid" id="catalog-grid">${cards||emptyState('✳','Здесь пока тихо','Новые материалы скоро появятся.')}</div>`)}
   function renderExperimentDetail(id){activeNav('experiments');const x=DATA.experiments.find(y=>y.id===id);if(!x)return notFound();const ideaExtra=x.id==='mad-ideas'?`<section class="mad-ideas-guide"><div class="mad-ideas-guide-head"><span class="eyebrow">ИДЕЯ И МЕХАНИКА</span><h2>Как устроен генератор безумных идей?</h2><p>Он не ищет «правильный» ответ. Его задача — столкнуть необычную тему, неожиданный формат и практическую задачу, чтобы получилась странная, но развиваемая концепция.</p></div><div class="mad-ideas-steps"><div><b>01 / Смешать</b><p>Берём знакомую область — сайт, рекламу или игру — и добавляем неожиданное условие.</p></div><div><b>02 / Усилить абсурд</b><p>Делаем идею ярче, смешнее или нелепее, но сохраняем понятную суть.</p></div><div><b>03 / Приземлить</b><p>Превращаем фантазию в мини-проект: название, механика, визуальный стиль и первый шаг реализации.</p></div></div><div class="mad-ideas-prompt-head"><div><span class="eyebrow">ПРОМПТ, НА КОТОРОМ МОЖНО СОБРАТЬ ПОХОЖИЙ ГЕНЕРАТОР</span><h3>Мастер безумных концепций</h3></div><button class="button button-outline" type="button" data-copy-experiment-prompt>⧉ Скопировать промпт</button></div><pre class="mad-ideas-prompt">Ты — креативный генератор безумных, неожиданных и при этом потенциально реализуемых идей. Твоя задача — придумывать концепции для цифровых проектов, которые удивляют, вызывают улыбку и заставляют захотеть попробовать их самому.
 
