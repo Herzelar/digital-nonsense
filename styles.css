@@ -733,3 +733,12 @@ body{font-size:16px;line-height:1.62;-webkit-text-size-adjust:100%;text-size-adj
 @media(max-width:760px){.neon-fact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.neon-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.neon-lab-guide{padding:13px;border-radius:17px}.neon-project-hero{padding:19px 16px}.neon-project-overline{font-size:8px}.neon-project-title{gap:7px;font-size:clamp(2.1rem,12vw,3.25rem)}.neon-project-tags{gap:6px}.neon-project-tags span{font-size:8px}.neon-fact-grid{gap:7px;margin-bottom:27px}.neon-fact-grid>div{padding:11px}.neon-fact-grid strong{font-size:11px}.neon-feature-grid{grid-template-columns:1fr}.neon-feature{padding:15px}.neon-process-list>div{grid-template-columns:35px minmax(0,1fr);gap:9px;padding:11px}.neon-prompt-panel{padding:13px}.neon-prompt-head{align-items:flex-start;flex-direction:column}.neon-prompt-head .button{width:100%}.neon-prompt{font-size:10px;padding:12px}.neon-learning-note{padding:13px}}
 @media(prefers-reduced-motion:reduce){.neon-feature{transition:none}.neon-feature:hover{transform:none}}
+
+
+/* v2.4 — mobile home horizontal overflow fix
+   The hero glow intentionally extended beyond the content shell on wide screens.
+   On phones that decoration widened the document and made the homepage slide sideways. */
+@media(max-width:780px){
+  .hero-v2:before{inset:0;}
+  .home-page{overflow-x:clip;}
+}
