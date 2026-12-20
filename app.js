@@ -1,6 +1,18 @@
 (() => {
   'use strict';
   const DATA = window.SITE_DATA || {experiments:[],prompts:[],tools:[],notes:[]};
+  // Эксперимент 002 подключается здесь, чтобы не перезаписывать пользовательский data.js.
+  const NEON_OVERDRIVE_EXPERIMENT = {
+    id: 'neon-overdrive', number: '002', title: 'NEON OVERDRIVE — лендинг киберпанк-фестиваля',
+    category: 'Сайты',
+    description: 'Концептуальный лендинг вымышленного киберпанк-фестиваля: неоновый дизайн, анимация, программа, билеты и обратный отсчёт.',
+    url: 'https://herzelar.github.io/neon-overdrive/', status: 'Готов', date: '2026-12-21', icon: '⚡', featured: false,
+    tools: ['Bolt', 'CSS', 'JavaScript', 'GitHub Pages'],
+    details: 'Второй публичный эксперимент «Цифрового баловства» — одностраничный промо-сайт вымышленного фестиваля NEON OVERDRIVE 2026. Концепция переносит посетителя в неоновый мир киберпанка: фиксированная стеклянная шапка, выразительный первый экран, программа, тайминг, тарифы билетов и интерактивное бронирование. Позже в первый экран был добавлен обратный отсчёт до 18 июля 2027 года. Это демонстрационный проект, а не анонс реального мероприятия.'
+  };
+  if (Array.isArray(DATA.experiments) && !DATA.experiments.some(item => item.id === NEON_OVERDRIVE_EXPERIMENT.id)) {
+    DATA.experiments.push(NEON_OVERDRIVE_EXPERIMENT);
+  }
   // Дополнительная редакционная подборка. data.js остаётся главным источником пользовательских записей.
   const PROMPT_LIBRARY_ADDON = [
     {id:'landing-page-copy',title:'Тексты для продающего лендинга',category:'Создание сайтов',model:'Универсальный',level:'Средний',description:'Готовит структуру и тексты посадочной страницы без выдуманных преимуществ.',body:`Ты — UX-редактор и специалист по конверсионным текстам. Подготовь содержание лендинга для продукта или услуги.
@@ -857,7 +869,60 @@
 Режим: [странный сайт / абсурдная реклама / безумная игра / полный хаос]
 Тема или объект для смешивания (необязательно): [введи тему или оставь пустым]
 Уровень безумия: [1 — слегка необычно / 2 — странно / 3 — полный сюрреализм]
-Количество идей: [1–5]</pre><div class="mad-ideas-example"><span class="eyebrow">ПРИМЕР ВЫХОДА</span><h3>«Музей забытых вкладок»</h3><p>Сайт превращает все вкладки браузера, которые пользователь откладывает «на потом», в виртуальный музей. Каждая вкладка становится экспонатом с абсурдной табличкой: «Открыта в эпоху великого прокрастинирования». Можно устроить экскурсию, закрыть экспонаты или дать им вторую жизнь.</p><p><strong>Почему работает:</strong> знакомая привычка превращается в забавную метафору, а идею легко воплотить как интерактивную веб-страницу.</p></section>`:'';return pageFrame(`ЭКСПЕРИМЕНТ № ${x.number}`,esc(x.title),esc(x.description),`<div class="article-layout"><article class="article-card"><div class="card-topline"><span class="tag">${esc(x.category)}</span><span class="status">● ${esc(x.status)}</span></div><h2>Что это за эксперимент?</h2><p>${esc(x.details)}</p>${ideaExtra}<h3>Инструменты</h3><p>${x.tools.map(t=>`<span class="tag">${esc(t)}</span>`).join(' ')}</p><div class="hero-actions"><a class="button" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Открыть проект ↗</a><button class="button button-outline" data-save-type="experiments" data-save-id="${esc(x.id)}">${isSaved('experiments',x.id)?'♥ В избранном':'♡ В избранное'}</button></div></article><aside class="article-aside"><h3>Карточка проекта</h3><p><strong>Номер:</strong> ${esc(x.number)}</p><p><strong>Категория:</strong> ${esc(x.category)}</p><p><strong>Дата:</strong> ${formatDate(x.date)}</p><p><strong>Статус:</strong> ${esc(x.status)}</p><a class="text-link" href="#/experiments">← Все эксперименты</a></aside></div>`)}
+Количество идей: [1–5]</pre><div class="mad-ideas-example"><span class="eyebrow">ПРИМЕР ВЫХОДА</span><h3>«Музей забытых вкладок»</h3><p>Сайт превращает все вкладки браузера, которые пользователь откладывает «на потом», в виртуальный музей. Каждая вкладка становится экспонатом с абсурдной табличкой: «Открыта в эпоху великого прокрастинирования». Можно устроить экскурсию, закрыть экспонаты или дать им вторую жизнь.</p><p><strong>Почему работает:</strong> знакомая привычка превращается в забавную метафору, а идею легко воплотить как интерактивную веб-страницу.</p></section>`:'';const neonExtra=x.id==='neon-overdrive'?`<section class="neon-lab-guide">
+      <div class="neon-project-hero">
+        <div class="neon-project-overline"><span>CASE FILE / 002</span><span>FICTIONAL EVENT CONCEPT</span></div>
+        <div class="neon-project-title"><span>NEON</span><strong>OVERDRIVE</strong></div>
+        <p>Город не спит. Неон не гаснет. Музыка звучит так, будто будущее уже наступило.</p>
+        <div class="neon-project-tags"><span>CYBERPUNK</span><span>ONE-PAGE LANDING</span><span>FESTIVAL 2026</span></div>
+      </div>
+      <div class="neon-fact-grid">
+        <div><span>Формат</span><strong>Промо-лендинг</strong></div>
+        <div><span>Локация в концепции</span><strong>Москва · «Завод»</strong></div>
+        <div><span>Дата в концепции</span><strong>18 июля 2027</strong></div>
+        <div><span>Конструктор</span><strong>Bolt</strong></div>
+      </div>
+      <div class="neon-guide-heading"><span class="eyebrow">ИЗ ЧЕГО СОБРАН ПРОЕКТ</span><h2>Один экран — и ты уже в будущем</h2><p>Задача лендинга — не просто сообщить о фестивале, а создать атмосферу события и провести посетителя от первого впечатления к выбору билета.</p></div>
+      <div class="neon-feature-grid">
+        <div class="neon-feature"><span>01 / HERO</span><h3>Первый экран</h3><p>Крупный заголовок с глитч-эффектом, дата и место, фоновая сетка с градиентом и 3D-наклон карточки при движении мыши.</p></div>
+        <div class="neon-feature"><span>02 / LINE-UP</span><h3>Хедлайнеры и программа</h3><p>Три карточки артистов или спикеров с неоновой обводкой при наведении — визуальный способ представить участников.</p></div>
+        <div class="neon-feature"><span>03 / TIMELINE</span><h3>Расписание</h3><p>Вертикальная шкала времени с последовательным появлением пунктов при прокрутке страницы.</p></div>
+        <div class="neon-feature"><span>04 / TICKETS</span><h3>Три тарифа</h3><p>Standard, VIP и Cyber-Pass. Рекомендуемый вариант выделен, а нажатие на билет открывает окно бронирования.</p></div>
+        <div class="neon-feature"><span>05 / COUNTDOWN</span><h3>Обратный отсчёт</h3><p>Счётчик дней, часов, минут и секунд до 18 июля 2027 года добавлен отдельным уточняющим запросом в Bolt.</p></div>
+        <div class="neon-feature"><span>06 / MOTION</span><h3>Движение и атмосфера</h3><p>Стекломорфная шапка, мягкие переходы, анимации при скролле и интерактивные состояния элементов поддерживают ощущение живого интерфейса.</p></div>
+      </div>
+      <div class="neon-guide-heading neon-guide-heading-tight"><span class="eyebrow">КАК СОЗДАВАЛСЯ</span><h2>От текстового описания до опубликованного сайта</h2></div>
+      <div class="neon-process-list">
+        <div><b>01</b><p><strong>Сформулировали концепцию</strong><span>Выбрали вымышленный фестиваль, визуальный язык киберпанка и структуру одностраничного сайта.</span></p></div>
+        <div><b>02</b><p><strong>Собрали первую версию в Bolt</strong><span>Передали большой промпт с описанием секций, палитры, эффектов, адаптивных деталей и пользовательских действий.</span></p></div>
+        <div><b>03</b><p><strong>Добавили обратный отсчёт</strong><span>Отдельным запросом уточнили дату события — 18 июля 2027 года — и попросили вывести счётчик на первый экран.</span></p></div>
+        <div><b>04</b><p><strong>Опубликовали проект</strong><span>Скачали код из Bolt, подготовили его к публикации и разместили на GitHub Pages.</span></p></div>
+      </div>
+      <div class="neon-prompt-panel">
+        <div class="neon-prompt-head"><div><span class="eyebrow">ИСХОДНЫЙ ПРОМПТ / BOLT</span><h3>Создание лендинга NEON OVERDRIVE</h3></div><button class="button button-outline" type="button" data-copy-neon-prompt="brief">⧉ Скопировать</button></div>
+        <pre class="neon-prompt" data-neon-prompt="brief">Создай эффектный современный одностраничный лендинг-анонс киберпанк-фестиваля «NEON OVERDRIVE 2026». Используй тёмную тему (глубокий чёрный/тёмно-синий фон, неоновые акценты: кислотно-голубой #00f3ff и малиновый #ff0055).
+
+Структура страницы:
+
+Фиксированная полупрозрачная шапка с эффектом стекломорфизма (backdrop-blur) и кнопкой «Купить билет».
+
+Первый экран (Hero): крупный футуристичный заголовок с лёгким глитч-эффектом, подзаголовок с датой и местом (Москва, Арт-пространство «Завод»), анимированный фоновый сетчатый градиент и интерактивный 3D-наклон карточки при движении мыши.
+
+Блок «Хедлайнеры и программа»: 3 карточки артистов/спикеров с неоновой обводкой при наведении.
+
+Блок «Тайминг» (расписание): вертикальная шкала времени с плавным появлением элементов при скролле.
+
+Блок «Билеты»: 3 тарифа (Standard, VIP, Cyber-Pass) с подсветкой рекомендуемого тарифа и интерактивным модальным окном бронирования при клике.
+
+Используй плавные CSS-анимации и библиотеку Framer Motion (или GSAP) для появления блоков при прокрутке. Весь интерфейс на русском языке.</pre>
+      </div>
+      <div class="neon-prompt-panel neon-prompt-panel-secondary">
+        <div class="neon-prompt-head"><div><span class="eyebrow">ДОПОЛНИТЕЛЬНЫЙ ПРОМПТ</span><h3>Обратный отсчёт до фестиваля</h3></div><button class="button button-outline" type="button" data-copy-neon-prompt="countdown">⧉ Скопировать</button></div>
+        <pre class="neon-prompt" data-neon-prompt="countdown">Добавь обратный отсчёт до начала фестиваля (дни, часы, минуты, секунды) в первый экран. Пусть фестиваль будет 18 июля 2027.</pre>
+      </div>
+      <div class="neon-learning-note"><span>✳</span><p><strong>Что интересно изучить в этом эксперименте</strong>Как большой промпт превращается в структуру сайта; как связать визуальную тему с интерфейсными компонентами; как использовать анимацию, модальные окна и таймер; почему после генерации важно отдельно проверить мобильную версию и поведение всех кнопок.</p></div>
+      <p class="neon-fiction-note">Важно: NEON OVERDRIVE — вымышленный фестиваль и демонстрационный дизайн-концепт. Дата и место используются как часть сценария лендинга, это не реальное объявление о мероприятии.</p>
+    </section>`:String();return pageFrame(`ЭКСПЕРИМЕНТ № ${x.number}`,esc(x.title),esc(x.description),`<div class="article-layout"><article class="article-card"><div class="card-topline"><span class="tag">${esc(x.category)}</span><span class="status">● ${esc(x.status)}</span></div><h2>Что это за эксперимент?</h2><p>${esc(x.details)}</p>${ideaExtra}${neonExtra}<h3>Инструменты</h3><p>${x.tools.map(t=>`<span class="tag">${esc(t)}</span>`).join(' ')}</p><div class="hero-actions"><a class="button" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Открыть проект ↗</a><button class="button button-outline" data-save-type="experiments" data-save-id="${esc(x.id)}">${isSaved('experiments',x.id)?'♥ В избранном':'♡ В избранное'}</button></div></article><aside class="article-aside"><h3>Карточка проекта</h3><p><strong>Номер:</strong> ${esc(x.number)}</p><p><strong>Категория:</strong> ${esc(x.category)}</p><p><strong>Дата:</strong> ${formatDate(x.date)}</p><p><strong>Статус:</strong> ${esc(x.status)}</p>${x.id==='neon-overdrive'?'<p class="neon-aside-note"><strong>Концепт:</strong> вымышленное событие</p>':''}<a class="text-link" href="#/experiments">← Все эксперименты</a></aside></div>`)}
   function relatedToolPrompts(tool){
     const toolName=String(tool.name||'').toLocaleLowerCase('ru-RU');
     const aliases={
@@ -1056,6 +1121,8 @@
     if(copy){const item=DATA.prompts.find(x=>x.id===copy.dataset.copyPrompt);if(item)copyText(item.body);return}
     const toolCopy=e.target.closest('[data-copy-tool-prompt]');
     if(toolCopy){const item=TOOL_DETAILS[toolCopy.dataset.copyToolPrompt];if(item&&item.prompt)copyText(item.prompt);return}
+    const neonPromptCopy=e.target.closest('[data-copy-neon-prompt]');
+    if(neonPromptCopy){const key=neonPromptCopy.dataset.copyNeonPrompt;const prompt=document.querySelector(`[data-neon-prompt=\"${key}\"]`);if(prompt)copyText(prompt.textContent);return}
     const experimentPromptCopy=e.target.closest('[data-copy-experiment-prompt]');
     if(experimentPromptCopy){const prompt=document.querySelector('.mad-ideas-prompt');if(prompt)copyText(prompt.textContent);return}
   });
