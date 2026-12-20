@@ -798,31 +798,42 @@
     return preset.keywords.some(keyword=>searchable.includes(normalizeToolText(keyword)));
   }
   function toolTaskFinder(){
-    return `<section class="tool-task-finder" aria-labelledby="tool-task-finder-title">
-      <div class="tool-task-finder-heading">
-        <div><span class="tool-task-finder-overline">БЫСТРЫЙ ПОДБОР</span><h2 id="tool-task-finder-title">Что хочешь сделать?</h2><p>Выбери задачу — покажем инструменты, которые могут помочь.</p></div>
+    return `<details class="tool-task-finder" aria-labelledby="tool-task-finder-title">
+      <summary class="tool-task-finder-heading">
+        <div><span class="tool-task-finder-overline">БЫСТРЫЙ ПОДБОР</span><h2 id="tool-task-finder-title">Что хочешь сделать?</h2></div>
         <span class="tool-task-finder-mark" aria-hidden="true">✳</span>
+        <span class="catalog-accordion-chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="tool-task-finder-content">
+        <p class="tool-task-finder-description">Выбери задачу — покажем инструменты, которые могут помочь.</p>
+        <div class="tool-task-finder-grid" id="tool-task-grid">
+          ${TOOL_TASK_PRESETS.map(task=>`<button class="tool-task-option" type="button" data-task-preset="${task.id}" aria-pressed="false"><span class="tool-task-option-icon" aria-hidden="true">${task.icon}</span><span class="tool-task-option-copy"><strong>${esc(task.title)}</strong><small>${esc(task.description)}</small></span><span class="tool-task-option-arrow" aria-hidden="true">↗</span></button>`).join('')}
+        </div>
+        <div class="tool-task-finder-footer"><span id="tool-task-finder-status" role="status" aria-live="polite">Выбери задачу — покажем подходящие сервисы.</span><button class="tool-task-reset" id="tool-task-finder-reset" type="button" disabled>Сбросить выбор</button></div>
       </div>
-      <div class="tool-task-finder-grid" id="tool-task-grid">
-        ${TOOL_TASK_PRESETS.map(task=>`<button class="tool-task-option" type="button" data-task-preset="${task.id}" aria-pressed="false"><span class="tool-task-option-icon" aria-hidden="true">${task.icon}</span><span class="tool-task-option-copy"><strong>${esc(task.title)}</strong><small>${esc(task.description)}</small></span><span class="tool-task-option-arrow" aria-hidden="true">↗</span></button>`).join('')}
-      </div>
-      <div class="tool-task-finder-footer"><span id="tool-task-finder-status" role="status" aria-live="polite">Выбери задачу — покажем подходящие сервисы.</span><button class="tool-task-reset" id="tool-task-finder-reset" type="button" disabled>Сбросить выбор</button></div>
-    </section>`
+    </details>`
   }
 
   function promptStudio(){
-    return `<section class="prompt-studio" aria-labelledby="prompt-studio-title">
-      <div class="prompt-studio-top"><div><span class="prompt-studio-overline">PROMPT LAB / CONSTRUCTOR</span><h2 id="prompt-studio-title">Собери свой промпт</h2><p>Опиши задачу и добавь контекст — конструктор соберёт аккуратную структуру запроса, которую можно скопировать в любой ИИ-сервис.</p></div><div class="prompt-studio-mark" aria-hidden="true">✳</div></div>
-      <div class="prompt-builder-fields">
-        <label class="prompt-builder-field prompt-builder-field--wide"><span>Что нужно сделать? <i>обязательно</i></span><textarea data-builder-task rows="2" placeholder="Например: придумать сценарий ролика о необычном историческом факте"></textarea></label>
-        <label class="prompt-builder-field"><span>Роль ИИ</span><input type="text" data-builder-role placeholder="Например: сценарист и редактор"></label>
-        <label class="prompt-builder-field"><span>Формат результата</span><select data-builder-format><option>Структурированный ответ с заголовками</option><option>Краткий список по пунктам</option><option>Таблица с выводами</option><option>Пошаговая инструкция</option><option>Готовый текст без пояснений</option><option>Несколько вариантов на выбор</option></select></label>
-        <label class="prompt-builder-field prompt-builder-field--wide"><span>Контекст и исходные данные</span><textarea data-builder-context rows="2" placeholder="Для кого результат, что уже известно, какие материалы есть…"></textarea></label>
-        <label class="prompt-builder-field prompt-builder-field--wide"><span>Ограничения и пожелания</span><textarea data-builder-limits rows="2" placeholder="Что нельзя делать, какой тон использовать, чего избегать…"></textarea></label>
+    return `<details class="prompt-studio" aria-labelledby="prompt-studio-title">
+      <summary class="prompt-studio-top">
+        <div><span class="prompt-studio-overline">PROMPT LAB / CONSTRUCTOR</span><h2 id="prompt-studio-title">Собери свой промпт</h2></div>
+        <div class="prompt-studio-mark" aria-hidden="true">✳</div>
+        <span class="catalog-accordion-chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="prompt-studio-content">
+        <p class="prompt-studio-description">Опиши задачу и добавь контекст — конструктор соберёт аккуратную структуру запроса, которую можно скопировать в любой ИИ-сервис.</p>
+        <div class="prompt-builder-fields">
+          <label class="prompt-builder-field prompt-builder-field--wide"><span>Что нужно сделать? <i>обязательно</i></span><textarea data-builder-task rows="2" placeholder="Например: придумать сценарий ролика о необычном историческом факте"></textarea></label>
+          <label class="prompt-builder-field"><span>Роль ИИ</span><input type="text" data-builder-role placeholder="Например: сценарист и редактор"></label>
+          <label class="prompt-builder-field"><span>Формат результата</span><select data-builder-format><option>Структурированный ответ с заголовками</option><option>Краткий список по пунктам</option><option>Таблица с выводами</option><option>Пошаговая инструкция</option><option>Готовый текст без пояснений</option><option>Несколько вариантов на выбор</option></select></label>
+          <label class="prompt-builder-field prompt-builder-field--wide"><span>Контекст и исходные данные</span><textarea data-builder-context rows="2" placeholder="Для кого результат, что уже известно, какие материалы есть…"></textarea></label>
+          <label class="prompt-builder-field prompt-builder-field--wide"><span>Ограничения и пожелания</span><textarea data-builder-limits rows="2" placeholder="Что нельзя делать, какой тон использовать, чего избегать…"></textarea></label>
+        </div>
+        <div class="prompt-builder-actions"><button class="button button-small" type="button" data-build-prompt>Собрать промпт <span aria-hidden="true">→</span></button><button class="prompt-builder-reset" type="button" data-reset-builder>Очистить</button><span class="prompt-builder-note">Работает прямо в браузере — запрос никуда не отправляется.</span></div>
+        <div class="prompt-builder-result" data-builder-result hidden><div class="prompt-builder-result-head"><strong>Твой готовый промпт</strong><button class="small-button primary" type="button" data-copy-builder>Скопировать</button></div><textarea data-builder-output readonly rows="9" aria-label="Собранный промпт"></textarea></div>
       </div>
-      <div class="prompt-builder-actions"><button class="button button-small" type="button" data-build-prompt>Собрать промпт <span aria-hidden="true">→</span></button><button class="prompt-builder-reset" type="button" data-reset-builder>Очистить</button><span class="prompt-builder-note">Работает прямо в браузере — запрос никуда не отправляется.</span></div>
-      <div class="prompt-builder-result" data-builder-result hidden><div class="prompt-builder-result-head"><strong>Твой готовый промпт</strong><button class="small-button primary" type="button" data-copy-builder>Скопировать</button></div><textarea data-builder-output readonly rows="9" aria-label="Собранный промпт"></textarea></div>
-    </section>`;
+    </details>`;
   }
   function promptCatalogIntro(){
     return `<div class="prompt-guide"><div class="prompt-guide-icon">✳</div><div class="prompt-guide-copy"><strong>Не просто копируй — адаптируй под свою задачу</strong><span>В карточках можно раскрыть запрос, заполнить переменные и скопировать готовую версию. А если подходящего шаблона нет — собери свой в конструкторе ниже.</span></div><div class="prompt-guide-mark">FIND <span>→</span> ADAPT <span>→</span> CREATE</div></div>

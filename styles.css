@@ -679,3 +679,38 @@ body{font-size:16px;line-height:1.62;-webkit-text-size-adjust:100%;text-size-adj
 .mad-ideas-prompt-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:22px 0 12px}.mad-ideas-prompt-head h3{margin:6px 0}.mad-ideas-prompt{white-space:pre-wrap;overflow-wrap:anywhere;padding:20px;border-radius:15px;background:rgba(8,10,18,.55);border:1px solid var(--line,rgba(255,255,255,.12));color:var(--text,#eee);font: .9rem/1.75 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:none}
 .mad-ideas-example{margin-top:22px;padding:20px;border-radius:15px;border:1px solid rgba(139,92,246,.25);background:rgba(139,92,246,.06)}.mad-ideas-example h3{margin:8px 0}.mad-ideas-example p:last-child{margin-bottom:0}
 @media(max-width:700px){.mad-ideas-steps{grid-template-columns:1fr}.mad-ideas-prompt-head{align-items:flex-start;flex-direction:column}.mad-ideas-prompt{font-size:.8rem;padding:15px}.mad-ideas-guide{padding:18px}}
+
+
+/* v2.2 — compact, accessible dropdown panels for prompt and tool catalogs */
+.tool-task-finder>summary,.prompt-studio>summary{list-style:none;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.tool-task-finder>summary::-webkit-details-marker,.prompt-studio>summary::-webkit-details-marker{display:none}
+.tool-task-finder>summary:focus-visible,.prompt-studio>summary:focus-visible{outline:2px solid #79c9ff;outline-offset:5px;border-radius:10px}
+.tool-task-finder-heading{margin:0;align-items:center}
+.tool-task-finder-heading h2{margin:0}
+.catalog-accordion-chevron{position:relative;z-index:1;width:30px;height:30px;flex:0 0 30px;margin-left:2px;border:1px solid rgba(145,177,223,.2);border-radius:9px;background:rgba(255,255,255,.035);transition:transform .22s ease,background .22s ease,border-color .22s ease}
+.catalog-accordion-chevron:before,.catalog-accordion-chevron:after{content:"";position:absolute;left:9px;top:13px;width:10px;height:1.5px;border-radius:2px;background:#b9d7fa;transition:transform .22s ease}
+.catalog-accordion-chevron:after{transform:rotate(90deg)}
+.tool-task-finder[open]>summary .catalog-accordion-chevron,.prompt-studio[open]>summary .catalog-accordion-chevron{transform:rotate(45deg);background:rgba(99,157,231,.12);border-color:rgba(117,183,255,.38)}
+.tool-task-finder-content,.prompt-studio-content{position:relative;z-index:1;animation:catalog-panel-in .2s ease both}
+.tool-task-finder-description,.prompt-studio-description{margin:0 0 16px;color:#9eafc7;font-size:12px;line-height:1.65}
+.prompt-studio-top{align-items:center;margin:0}
+.prompt-studio-top h2{margin-bottom:0}
+.prompt-studio-mark{position:relative;z-index:1}
+.prompt-studio-content{margin-top:18px}
+.tool-task-finder[open]>summary{margin-bottom:16px}
+.prompt-studio[open]>summary{margin-bottom:0}
+@keyframes catalog-panel-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){
+  .tool-task-finder-heading{gap:10px;margin-bottom:0}
+  .tool-task-finder-heading h2{font-size:20px}
+  .tool-task-finder-mark{width:36px;height:36px;flex-basis:36px;border-radius:11px;font-size:19px}
+  .tool-task-finder-heading .catalog-accordion-chevron{width:28px;height:28px;flex-basis:28px}
+  .tool-task-finder-content{padding-top:1px}
+  .tool-task-finder-description,.prompt-studio-description{font-size:11px;margin-bottom:13px}
+  .prompt-studio-top{gap:9px;margin-bottom:0}
+  .prompt-studio-top h2{font-size:19px}
+  .prompt-studio-mark{width:35px;height:35px;flex-basis:35px;font-size:19px}
+  .prompt-studio-top .catalog-accordion-chevron{width:28px;height:28px;flex-basis:28px}
+  .prompt-studio-content{margin-top:14px}
+}
+@media(prefers-reduced-motion:reduce){.catalog-accordion-chevron,.catalog-accordion-chevron:before,.catalog-accordion-chevron:after{transition:none}.tool-task-finder-content,.prompt-studio-content{animation:none}}
