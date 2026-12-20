@@ -83,6 +83,15 @@
 .home-page .card-body{flex:1;display:flex;flex-direction:column}
 .home-page .card-body>p{flex:1}
 .home-page .card-footer{margin-top:auto}
+
+/* Notes catalogue: match the richer hover motion used by note cards on the homepage. */
+.note-card{transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease,background .24s ease}
+.note-card:hover{transform:translateY(-5px);border-color:rgba(111,177,255,.34);background:linear-gradient(155deg,rgba(24,41,67,.98),rgba(16,27,46,.96));box-shadow:0 20px 48px rgba(0,0,0,.24),0 0 25px rgba(83,139,222,.07)}
+.note-card .card-visual{position:relative;isolation:isolate}
+.note-card .card-visual:before{transition:transform .45s ease,opacity .35s ease}
+.note-card:hover .card-visual:before{transform:scale(1.12);opacity:.9}
+.note-card .visual-symbol{transition:transform .35s ease,box-shadow .35s ease}
+.note-card:hover .visual-symbol{transform:translateY(-3px) rotate(-5deg);box-shadow:0 18px 45px rgba(0,0,0,.3),0 0 24px rgba(97,168,255,.13)}
 .home-page .feature-strip-v2{position:relative;overflow:hidden;margin-top:60px;padding:30px;border-color:rgba(111,170,244,.22);background:radial-gradient(ellipse at 85% 15%,rgba(145,115,245,.18),transparent 38%),linear-gradient(110deg,rgba(39,80,128,.25),rgba(87,68,145,.18))}
 .home-page .feature-strip-v2:after{content:"";position:absolute;right:-45px;top:-90px;width:230px;height:230px;border:1px solid rgba(157,186,240,.10);border-radius:50%;box-shadow:0 0 0 28px rgba(157,186,240,.025),0 0 0 58px rgba(157,186,240,.02);pointer-events:none}
 .feature-kicker{display:block;margin-bottom:5px;color:#87c8ff;font-size:8px;font-weight:900;letter-spacing:.16em}

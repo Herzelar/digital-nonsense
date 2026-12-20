@@ -686,7 +686,7 @@
       </div>
     </article>`
   }
-  function noteCard(x){return `<article class="card"><div class="card-visual"><span class="visual-index">FIELD NOTES</span><span class="visual-symbol">✎</span><span class="visual-type">${esc(x.category)}</span></div><div class="card-body"><div class="card-topline"><span class="tag">${esc(x.category)}</span><span class="card-meta">${esc(x.readTime)}</span></div><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p><div class="card-footer"><span class="card-meta">${formatDate(x.date)}</span><a class="card-action" href="#/notes/${esc(x.id)}">Читать ↗</a></div></div></article>`}
+  function noteCard(x){return `<article class="card note-card"><div class="card-visual"><span class="visual-index">FIELD NOTES</span><span class="visual-symbol">✎</span><span class="visual-type">${esc(x.category)}</span></div><div class="card-body"><div class="card-topline"><span class="tag">${esc(x.category)}</span><span class="card-meta">${esc(x.readTime)}</span></div><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p><div class="card-footer"><span class="card-meta">${formatDate(x.date)}</span><a class="card-action" href="#/notes/${esc(x.id)}">Читать ↗</a></div></div></article>`}
   function formatDate(date){if(!date)return 'Без даты';const d=new Date(date+'T12:00:00');return d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})}
   function emptyState(icon,title,desc){return `<div class="empty-state"><div class="empty-icon">${icon}</div><h3>${title}</h3><p>${desc}</p></div>`}
   function pluralRu(value, one, few, many){const n=Math.abs(value)%100;const last=n%10;if(n>10&&n<20)return many;if(last>1&&last<5)return few;if(last===1)return one;return many}
