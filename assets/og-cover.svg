@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Цифровое баловство — Digital Nonsense</title>
+  <desc id="desc">Лаборатория цифровых экспериментов. Проверяем, что можно натворить с ИИ.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101a30"/><stop offset="1" stop-color="#0b1020"/></linearGradient>
+    <linearGradient id="markGradient" x1="13" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse"><stop stop-color="#65D9FF"/><stop offset=".52" stop-color="#8A8BFF"/><stop offset="1" stop-color="#FF70B8"/></linearGradient>
+    <linearGradient id="glitchGradient" x1="43" y1="9" x2="55" y2="21" gradientUnits="userSpaceOnUse"><stop stop-color="#FF70B8"/><stop offset="1" stop-color="#8A8BFF"/></linearGradient>
+    <linearGradient id="headline" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#65D9FF"/><stop offset=".52" stop-color="#8A8BFF"/><stop offset="1" stop-color="#FF70B8"/></linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="32"/></filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1000" cy="90" r="300" fill="#657de9" opacity=".12"/>
+  <circle cx="165" cy="580" r="260" fill="#4aa5d9" opacity=".1"/>
+  <circle cx="890" cy="380" r="170" fill="#8a8bff" opacity=".08" filter="url(#glow)"/>
+  <g transform="translate(84 70)">
+    <rect width="66" height="66" rx="19" fill="#111B2D" stroke="#334663" stroke-width="1.5"/>
+    <path d="M17 48V18L49 48V18" stroke="url(#markGradient)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M47 8H56V17H47z" fill="url(#glitchGradient)"/>
+    <path d="M8 46H14V52H8z" fill="#65D9FF"/>
+    <path d="M53 40C54 44 55 45 59 46C55 47 54 48 53 52C52 48 51 47 47 46C51 45 52 44 53 40Z" fill="#FF70B8"/>
+  </g>
+  <text x="170" y="113" fill="#eaf2ff" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="4">ЦИФРОВОЕ БАЛОВСТВО</text>
+  <text x="170" y="145" fill="#8fa5c6" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="5">DIGITAL NONSENSE</text>
+  <text x="84" y="292" fill="#f4f7ff" font-family="Arial,sans-serif" font-size="76" font-weight="700">Проверяем, что можно</text>
+  <text x="84" y="382" fill="url(#headline)" font-family="Arial,sans-serif" font-size="86" font-weight="700">натворить с ИИ.</text>
+  <text x="88" y="458" fill="#aabbd2" font-family="Arial,sans-serif" font-size="27">Сайты · приложения · промпты · эксперименты</text>
+  <text x="88" y="558" fill="#7185a4" font-family="Arial,sans-serif" font-size="18" letter-spacing="3">DIGITAL NONSENSE / CREATIVE LAB</text>
+</svg>
