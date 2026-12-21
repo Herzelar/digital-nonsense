@@ -742,3 +742,25 @@ body{font-size:16px;line-height:1.62;-webkit-text-size-adjust:100%;text-size-adj
   .hero-v2:before{inset:0;}
   .home-page{overflow-x:clip;}
 }
+
+
+/* v2.6 — practical note layouts: lists, copyable prompts, callouts and resource links */
+.note-callout{margin:20px 0;padding:16px 18px;border:1px solid rgba(103,178,255,.24);border-left:3px solid #70baff;border-radius:13px;background:linear-gradient(110deg,rgba(86,151,224,.09),rgba(142,119,235,.045));}
+.note-callout strong{display:block;margin-bottom:6px;color:#dceeff;font-size:13px;letter-spacing:-.01em}
+.note-callout p{margin:0;color:#b9c9dc;font-size:12px;line-height:1.8}
+.article-card .note-list{display:grid;gap:8px;margin:9px 0 20px;padding-left:21px}
+.article-card .note-list li{padding-left:3px}
+.article-card .note-checklist{display:grid;gap:10px;margin:12px 0 22px;padding:0;list-style:none}
+.article-card .note-checklist li{position:relative;padding:11px 13px 11px 40px;border:1px solid rgba(130,170,220,.13);border-radius:11px;background:rgba(255,255,255,.025)}
+.article-card .note-checklist li:before{content:'✓';position:absolute;left:13px;top:12px;width:17px;height:17px;display:grid;place-items:center;border:1px solid rgba(99,205,177,.4);border-radius:5px;color:#81e1c1;font-size:10px;font-weight:900}
+.note-code-block{margin:20px 0 23px;overflow:hidden;border:1px solid rgba(122,170,230,.2);border-radius:14px;background:rgba(3,9,18,.65);box-shadow:0 12px 28px rgba(0,0,0,.12)}
+.note-code-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 13px;border-bottom:1px solid rgba(130,170,220,.13);background:rgba(93,146,208,.07)}
+.note-code-head>span{color:#82bff1;font:800 9px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.11em}
+.note-code-head .small-button{flex:0 0 auto}
+.note-code-block pre{max-width:100%;max-height:640px;overflow:auto;margin:0;padding:17px;color:#d0dfef;font:11px/1.85 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+.note-link-list{display:grid;gap:8px;margin:10px 0 22px;padding:0;list-style:none}
+.note-link-list li{margin:0}
+.note-link-list a{display:inline-flex;align-items:center;gap:7px;color:#8fc4ff;font-size:12px;font-weight:750;text-decoration:underline;text-decoration-color:rgba(143,196,255,.28);text-underline-offset:3px}
+.note-link-list a:hover{color:#c3e2ff;text-decoration-color:currentColor}
+@media(max-width:560px){.note-callout{padding:14px}.note-code-head{align-items:flex-start;flex-direction:column}.note-code-head .small-button{width:100%}.note-code-block pre{padding:13px;font-size:10px}.article-card .note-checklist li{padding-left:38px}}
+@media(prefers-reduced-motion:reduce){.note-link-list a{transition:none}}
