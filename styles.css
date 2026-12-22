@@ -1692,13 +1692,16 @@ h1 .gradient-text {
 }
 
 .window-project-link {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: flex-end;
+  width: 100%;
   gap: 9px;
   margin-top: 15px;
   color: #83c6ff;
   font-size: 10px;
   font-weight: 800;
+  text-align: right;
   transition: gap .2s ease
 }
 
