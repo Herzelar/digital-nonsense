@@ -894,3 +894,63 @@ body{font-size:16px;line-height:1.62;-webkit-text-size-adjust:100%;text-size-adj
 @media(max-width:780px){.tool-project-card .tool-project-visual{height:198px;}.tool-project-logo-wrap{width:106px;height:106px;border-radius:29px;}.tool-project-logo-wrap>.tool-logo-img,.tool-project-logo-wrap>.tool-logo-fallback{width:80px;height:80px;padding:10px;border-radius:22px;}}
 @media(max-width:560px){.tool-project-card .tool-project-visual{height:184px;}.tool-project-content{padding:16px;}.tool-project-logo-wrap{width:98px;height:98px;border-radius:26px;}.tool-project-logo-wrap>.tool-logo-img,.tool-project-logo-wrap>.tool-logo-fallback{width:74px;height:74px;padding:9px;border-radius:20px;}.tool-project-content .project-description{min-height:0;}.tool-project-actions{display:grid;grid-template-columns:1fr;}.tool-project-visit{width:100%;}}
 @media(prefers-reduced-motion:reduce){.tool-project-logo-wrap,.tool-project-orbit{transition:none!important;}.tool-project-card:hover .tool-project-logo-wrap{transform:translate(-50%,-50%) rotate(-5deg);}}
+
+
+/* v3.3.2 — restore AI tool SVG visibility and compact external-service action. */
+.tool-project-logo-wrap{overflow:visible;}
+.tool-project-logo-wrap>.tool-logo-img{
+  display:block !important;
+  position:relative;
+  z-index:1;
+  width:88px;
+  height:88px;
+  min-width:88px;
+  min-height:88px;
+  padding:10px;
+  object-fit:contain;
+  object-position:center;
+  border-radius:24px;
+  background:#fff;
+  opacity:1;
+  visibility:visible;
+}
+.tool-project-logo-wrap>.tool-logo-img[hidden]{display:none!important;}
+.tool-project-logo-wrap>.tool-logo-fallback{display:grid;place-items:center;}
+.tool-project-logo-wrap>.tool-logo-fallback[hidden]{display:none!important;}
+.tool-project-actions{display:flex;align-items:stretch;gap:10px;}
+.tool-project-actions .project-launch{flex:1 1 auto;min-width:0;}
+.tool-project-visit{
+  display:grid;
+  flex:0 0 43px;
+  width:43px;
+  min-width:43px;
+  height:43px;
+  min-height:43px;
+  padding:0;
+  place-items:center;
+  border:1px solid color-mix(in srgb,var(--project-a) 32%,rgba(145,178,222,.18));
+  border-radius:12px;
+  background:color-mix(in srgb,var(--project-a) 8%,rgba(255,255,255,.025));
+  color:#d9eaff;
+  font-size:20px;
+  line-height:1;
+  text-decoration:none;
+  transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.tool-project-visit:hover{
+  transform:translateY(-2px);
+  border-color:color-mix(in srgb,var(--project-a) 62%,transparent);
+  background:color-mix(in srgb,var(--project-a) 15%,rgba(255,255,255,.04));
+  box-shadow:0 7px 20px color-mix(in srgb,var(--project-a) 13%,transparent);
+}
+.tool-project-visit:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;}
+@media(max-width:780px){
+  .tool-project-logo-wrap>.tool-logo-img{width:80px;height:80px;min-width:80px;min-height:80px;padding:9px;border-radius:22px;}
+}
+@media(max-width:560px){
+  .tool-project-actions{display:flex;grid-template-columns:none;align-items:center;gap:9px;}
+  .tool-project-actions .project-launch{flex:1 1 auto;width:auto;}
+  .tool-project-visit{flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;}
+  .tool-project-logo-wrap>.tool-logo-img{width:74px;height:74px;min-width:74px;min-height:74px;padding:8px;border-radius:20px;}
+}
+@media(prefers-reduced-motion:reduce){.tool-project-visit{transition:none!important}.tool-project-visit:hover{transform:none}}

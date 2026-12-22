@@ -450,8 +450,11 @@
   }
   function toolLogoMarkup(x){
     const fallback=esc(x.icon||String(x.name||'?').slice(0,1));
-    if(!x.logo)return `<span class="tool-logo-fallback">${fallback}</span>`;
-    return `<img class="tool-logo-img" src="${esc(x.logo)}" alt="" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="tool-logo-fallback" hidden aria-hidden="true">${fallback}</span>`;
+    const rawLogo=String(x.logo||'').trim().replace(/\\/g,'/').replace(/^\.\//,'').replace(/^\/+/, '');
+    if(!rawLogo)return `<span class="tool-logo-fallback">${fallback}</span>`;
+    // Keep repository assets relative to the GitHub Pages project root.
+    const logoSrc=rawLogo.startsWith('assets/')?`./${rawLogo}`:rawLogo;
+    return `<img class="tool-logo-img" src="${esc(logoSrc)}" alt="${esc(x.name||'Логотип сервиса')}" width="88" height="88" loading="eager" decoding="sync" fetchpriority="high" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="tool-logo-fallback" hidden aria-hidden="true">${fallback}</span>`;
   }
   function toolCard(x){
     const kind=({'Универсальные помощники':'assistant','Разработка сайтов':'builder','Генерация изображений':'image','Генерация видео':'video','Музыка и звук':'audio'})[x.category]||'other';
@@ -476,7 +479,7 @@
         <p class="project-description">${esc(x.description)}</p>
         ${focusMarkup}
         ${taskMarkup?`<div class="project-tools tool-project-tasks">${taskMarkup}</div>`:''}
-        <div class="project-card-actions tool-project-actions"><a class="project-launch" href="#/tool/${esc(x.id)}"><span>Подробнее</span><span aria-hidden="true">→</span></a><a class="tool-project-visit" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span>Открыть сервис</span><span aria-hidden="true">↗</span></a></div>
+        <div class="project-card-actions tool-project-actions"><a class="project-launch" href="#/tool/${esc(x.id)}"><span>Подробнее</span><span aria-hidden="true">→</span></a><a class="tool-project-visit" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" aria-label="Открыть сервис ${esc(x.name)} в новой вкладке" title="Открыть сервис"><span aria-hidden="true">↗</span></a></div>
       </div>
     </article>`
   }
