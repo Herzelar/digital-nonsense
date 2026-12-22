@@ -8406,3 +8406,81 @@ body {
     transition: none !important;
   }
 }
+
+
+/* Digital Nonsense 3.4 — meaningful interface icons */
+.ui-symbol {
+  display: block;
+  width: 1.25em;
+  height: 1.25em;
+  flex: 0 0 auto;
+  overflow: visible;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round
+}
+
+.hero-proof-icon .ui-symbol {
+  width: 19px;
+  height: 19px
+}
+
+.metric-spark .ui-symbol {
+  width: 15px;
+  height: 15px
+}
+
+.feature-icon .ui-symbol {
+  width: 23px;
+  height: 23px
+}
+
+.tool-task-finder-mark .ui-symbol {
+  width: 23px;
+  height: 23px
+}
+
+.prompt-studio-mark .ui-symbol {
+  width: 22px;
+  height: 22px
+}
+
+.prompt-guide-icon .ui-symbol {
+  width: 20px;
+  height: 20px
+}
+
+.neon-learning-note>span .ui-symbol {
+  width: 17px;
+  height: 17px;
+  stroke: #06131b
+}
+
+.principle-icon .ui-symbol {
+  width: 19px;
+  height: 19px
+}
+
+.empty-icon .ui-symbol {
+  width: 24px;
+  height: 24px
+}
+
+@media(max-width:560px) {
+  .tool-task-finder-mark .ui-symbol {
+    width: 20px;
+    height: 20px
+  }
+
+  .prompt-studio-mark .ui-symbol {
+    width: 19px;
+    height: 19px
+  }
+
+  .prompt-guide-icon .ui-symbol {
+    width: 18px;
+    height: 18px
+  }
+}

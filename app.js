@@ -1,6 +1,22 @@
 (() => {
   'use strict';
   const DATA = window.SITE_DATA || { experiments: [], prompts: [], tools: [], notes: [] };
+  // Небольшой набор встроенных SVG-иконок для смысловых акцентов интерфейса.
+  // Иконки локальные: не требуют внешней библиотеки или сетевых запросов.
+  function uiIcon(name) {
+    const icons = {
+      flask: '<path d="M9 3h6"/><path d="M10 3v7.2L4.6 19a1.8 1.8 0 0 0 1.5 2.8h11.8a1.8 1.8 0 0 0 1.5-2.8L14 10.2V3"/><path d="M7.5 15h9"/>',
+      chart: '<path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 6-7"/><path d="M17 6h4v4"/>',
+      lightbulb: '<path d="M9 18h6"/><path d="M10 22h4"/><path d="M8.2 14.5a7 7 0 1 1 7.6 0c-.9.6-1.3 1.5-1.4 2.5h-4.8c-.1-1-.5-1.9-1.4-2.5Z"/>',
+      sliders: '<path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/>',
+      blocks: '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M17 13v8M13 17h8"/>',
+      wand: '<path d="m15 4 5 5"/><path d="m13 6 3-3 5 5-3 3"/><path d="m3 21 10-10"/><path d="m5 3 .7 2.3L8 6l-2.3.7L5 9l-.7-2.3L2 6l2.3-.7L5 3Z"/><path d="m19 14 .6 1.8L21.5 16l-1.9.6L19 18.5l-.6-1.9-1.9-.6 1.9-.2.6-1.8Z"/>',
+      book: '<path d="M12 7v14"/><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v18H5.5A2.5 2.5 0 0 0 3 23V5.5Z"/><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H12v18h6.5A2.5 2.5 0 0 1 21 23V5.5Z"/>',
+      search: '<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/>'
+    };
+    const content = icons[name] || icons.lightbulb;
+    return `<svg class="ui-symbol ui-symbol--${name}" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${content}</svg>`;
+  }
   // Все материалы, включая библиотеку промптов, загружаются из data.js.
   DATA.prompts = Array.isArray(DATA.prompts) ? DATA.prompts : [];
 
@@ -405,7 +421,7 @@
         ${!hasCover ? `<div class="project-visual-orbit project-visual-orbit-a" aria-hidden="true"></div><div class="project-visual-orbit project-visual-orbit-b" aria-hidden="true"></div>` : ''}
         <div class="project-visual-top"><span class="project-index"><i></i> EXPERIMENT / ${esc(x.number)}</span><span class="project-status project-status--${statusClass}">${esc(x.status)}</span></div>
         ${saveButton('experiments', x.id).replace('save-button', 'save-button project-save')}
-        ${!hasCover ? `<div class="project-visual-art"><span class="project-art-halo"></span><span class="project-art-icon">${esc(x.icon || '✳')}</span><span class="project-art-label project-art-label-left">IDEA</span><span class="project-art-label project-art-label-right">AI / LAB</span></div>` : `<div class="project-cover-stamp"><span>${esc(x.category)}</span><b>DN / ${esc(x.number)}</b></div>`}
+        ${!hasCover ? `<div class="project-visual-art"><span class="project-art-halo"></span><span class="project-art-icon">${esc(x.icon || '🧪')}</span><span class="project-art-label project-art-label-left">IDEA</span><span class="project-art-label project-art-label-right">AI / LAB</span></div>` : `<div class="project-cover-stamp"><span>${esc(x.category)}</span><b>DN / ${esc(x.number)}</b></div>`}
         <div class="project-visual-bottom"><span>DIGITAL NONSENSE</span><span>№ ${esc(x.number)}</span></div>
       </div>
       <div class="project-card-content">
@@ -565,7 +581,7 @@
     const projectNumber = primary ? esc(primary.number) : '001';
     const projectCategory = primary ? esc(primary.category) : 'Эксперимент';
     const projectHref = primary ? `#/experiment/${esc(primary.id)}` : '#/experiments';
-    const projectIcon = primary ? esc(primary.icon || '✳') : '✳';
+    const projectIcon = primary ? esc(primary.icon || '🧪') : '🧪';
     const projectStatus = primary ? esc(primary.status) : 'Скоро';
     return `<section class="page home-page">
       <section class="hero hero-v2">
@@ -581,7 +597,7 @@
             <a class="button button-outline" href="https://t.me/digital_nonsense" target="_blank" rel="noopener noreferrer"><span class="telegram-mark" aria-hidden="true">➤</span> Telegram-канал</a>
           </div>
           <div class="hero-proof">
-            <span class="hero-proof-icon">✳</span>
+            <span class="hero-proof-icon">${uiIcon('flask')}</span>
             <span><strong>Практика вместо обещаний</strong><small>Показываем не только результат, но и путь к нему.</small></span>
           </div>
         </div>
@@ -620,7 +636,7 @@
         <div class="metric-item"><span class="metric-value">${String(DATA.prompts.length).padStart(2, '0')}</span><span class="metric-copy"><strong>${pluralRu(DATA.prompts.length, 'промпт', 'промпта', 'промптов')}</strong><small>для новых идей</small></span></div>
         <div class="metric-divider"></div>
         <div class="metric-item"><span class="metric-value">${String(DATA.tools.length).padStart(2, '0')}</span><span class="metric-copy"><strong>${pluralRu(DATA.tools.length, 'инструмент', 'инструмента', 'инструментов')}</strong><small>в рабочем арсенале</small></span></div>
-        <div class="metric-note"><span class="metric-spark">✳</span> Каталог постепенно растёт</div>
+        <div class="metric-note"><span class="metric-spark">${uiIcon('chart')}</span> Каталог постепенно растёт</div>
       </section>
 
       <section class="section home-section">
@@ -643,7 +659,7 @@
         <div class="grid">${notes.map(noteCard).join('')}</div>
       </section>
 
-      <section class="feature-strip feature-strip-v2"><div class="feature-icon">✳</div><div class="feature-copy"><span class="feature-kicker">ЕСТЬ ИДЕЯ?</span><h2>Давай проверим её вместе.</h2><p>Подписывайся на Telegram: там появляются новые эксперименты, закулисье разработки и идеи, которые ещё только ждут своего часа.</p></div><a class="button button-small" href="https://t.me/digital_nonsense" target="_blank" rel="noopener noreferrer">Перейти в канал <span aria-hidden="true">↗</span></a></section>
+      <section class="feature-strip feature-strip-v2"><div class="feature-icon">${uiIcon('lightbulb')}</div><div class="feature-copy"><span class="feature-kicker">ЕСТЬ ИДЕЯ?</span><h2>Давай проверим её вместе.</h2><p>Подписывайся на Telegram: там появляются новые эксперименты, закулисье разработки и идеи, которые ещё только ждут своего часа.</p></div><a class="button button-small" href="https://t.me/digital_nonsense" target="_blank" rel="noopener noreferrer">Перейти в канал <span aria-hidden="true">↗</span></a></section>
     </section>`
   }
   const TOOL_TASK_PRESETS = [
@@ -653,7 +669,7 @@
     { id: 'images', icon: '▧', title: 'Создать изображение', description: 'Иллюстрации и визуальные идеи', ids: ['chatgpt', 'gemini', 'kling-ai', 'grok', 'qwen'], keywords: ['генерация изображений', 'работа с изображениями', 'создание изображений', 'изображения', 'image-to-image'] },
     { id: 'audio', icon: '♫', title: 'Озвучить текст или создать аудио', description: 'Голоса, дубляж, звуковое сопровождение', ids: ['elevenlabs'], keywords: ['озвучка', 'генерация аудио', 'работа с аудио', 'голоса для видео', 'дубляж', 'музыка и звук', 'voice'] },
     { id: 'research', icon: '⌕', title: 'Исследовать и проанализировать', description: 'Поиск, документы, сложные вопросы', ids: ['chatgpt', 'claude', 'gemini', 'deepseek', 'grok', 'qwen'], keywords: ['анализ информации', 'анализ документов', 'исследования', 'deep research', 'поиск информации', 'поиск в интернете', 'работа с документами', 'research'] },
-    { id: 'ideas', icon: '✦', title: 'Придумать идею или написать текст', description: 'Идеи, сценарии, тексты и контент', ids: ['chatgpt', 'claude', 'gemini', 'deepseek', 'grok', 'qwen'], keywords: ['генерация идей', 'работа с текстами', 'генерация текстов', 'подготовка тз', 'написание текстов', 'создание контента', 'контент'] }
+    { id: 'ideas', icon: '💡', title: 'Придумать идею или написать текст', description: 'Идеи, сценарии, тексты и контент', ids: ['chatgpt', 'claude', 'gemini', 'deepseek', 'grok', 'qwen'], keywords: ['генерация идей', 'работа с текстами', 'генерация текстов', 'подготовка тз', 'написание текстов', 'создание контента', 'контент'] }
   ];
 
   function normalizeToolText(value) { return String(value || '').toLocaleLowerCase('ru-RU').replace(/ё/g, 'е').trim() }
@@ -666,7 +682,7 @@
     return `<details class="tool-task-finder" aria-labelledby="tool-task-finder-title">
       <summary class="tool-task-finder-heading">
         <div><span class="tool-task-finder-overline">БЫСТРЫЙ ПОДБОР</span><h2 id="tool-task-finder-title">Что хочешь сделать?</h2></div>
-        <span class="tool-task-finder-mark" aria-hidden="true">✳</span>
+        <span class="tool-task-finder-mark" aria-hidden="true">${uiIcon('sliders')}</span>
         <span class="catalog-accordion-chevron" aria-hidden="true"></span>
       </summary>
       <div class="tool-task-finder-content">
@@ -683,7 +699,7 @@
     return `<details class="prompt-studio" aria-labelledby="prompt-studio-title">
       <summary class="prompt-studio-top">
         <div><span class="prompt-studio-overline">PROMPT LAB / CONSTRUCTOR</span><h2 id="prompt-studio-title">Собери свой промпт</h2></div>
-        <div class="prompt-studio-mark" aria-hidden="true">✳</div>
+        <div class="prompt-studio-mark" aria-hidden="true">${uiIcon('blocks')}</div>
         <span class="catalog-accordion-chevron" aria-hidden="true"></span>
       </summary>
       <div class="prompt-studio-content">
@@ -701,13 +717,13 @@
     </details>`;
   }
   function promptCatalogIntro() {
-    return `<div class="prompt-guide"><div class="prompt-guide-icon">✳</div><div class="prompt-guide-copy"><strong>Не просто копируй — адаптируй под свою задачу</strong><span>В карточках можно раскрыть запрос, заполнить переменные и скопировать готовую версию. А если подходящего шаблона нет — собери свой в конструкторе ниже.</span></div><div class="prompt-guide-mark">FIND <span>→</span> ADAPT <span>→</span> CREATE</div></div>
+    return `<div class="prompt-guide"><div class="prompt-guide-icon">${uiIcon('wand')}</div><div class="prompt-guide-copy"><strong>Не просто копируй — адаптируй под свою задачу</strong><span>В карточках можно раскрыть запрос, заполнить переменные и скопировать готовую версию. А если подходящего шаблона нет — собери свой в конструкторе ниже.</span></div><div class="prompt-guide-mark">FIND <span>→</span> ADAPT <span>→</span> CREATE</div></div>
       <div class="prompt-library-tools"><div><strong>${DATA.prompts.length} готовых шаблонов</strong><span>Подборка для работы, творчества и экспериментов</span></div><button class="small-button" type="button" data-prompt-random>🎲 Случайный промпт</button></div>
       ${promptStudio()}`;
   }
   function catalogPage(type) {
-    const configs = { experiments: { key: 'experiments', kicker: '01 / Практика', title: 'Эксперименты', desc: 'Сайты, генераторы, мини-приложения и другие проекты. Здесь идеи превращаются в работающие штуки.', items: DATA.experiments, cats: ['Все', 'Сайты', 'Веб-приложения', 'Генераторы', 'Игры', 'Видео и изображения', 'Другие'], render: experimentCard, search: 'Найти эксперимент…' }, prompts: { key: 'prompts', kicker: '02 / В помощь', title: 'Библиотека промптов', desc: 'Готовые запросы и инструменты, которые помогают быстрее получать от ИИ полезный и предсказуемый результат.', items: DATA.prompts, cats: ['Все', 'Избранное', ...Array.from(new Set(DATA.prompts.map(x => x.category).filter(Boolean)))], render: promptCard, search: 'Найти промпт…', intro: promptCatalogIntro() }, tools: { key: 'tools', kicker: '03 / Арсенал', title: 'ИИ-инструменты', desc: 'Сервисы, которые помогают придумывать, создавать и проверять цифровые проекты. Здесь собраны инструменты, которые мы используем и постепенно тестируем в лаборатории.', items: DATA.tools, cats: ['Все', ...Array.from(new Set(DATA.tools.map(x => x.category).filter(Boolean)))], render: toolCard, search: 'Найти инструмент…', intro: `<div class="tool-catalog-intro"><div class="tool-catalog-intro-copy"><span class="tool-catalog-overline">DIGITAL NONSENSE / TOOLKIT</span><h2>Не коллекционируем сервисы — ищем полезные инструменты.</h2><p>В каталоге — нейросети и платформы, которые помогают превращать идеи в реальные цифровые проекты. Добавляем новые сервисы по мере знакомства и экспериментов.</p></div><div class="tool-catalog-stat"><strong>${String(DATA.tools.length).padStart(2, '0')}</strong><span>инструмента<br>в каталоге</span><i>✳</i></div></div>${toolTaskFinder()}` }, notes: { key: 'notes', kicker: '04 / Заметки из лаборатории', title: 'Заметки и разборы', desc: 'Истории создания, инструкции, наблюдения и практические выводы из цифровых экспериментов.', items: newestFirst(DATA.notes), cats: ['Все', 'История создания', 'Инструкции', 'Разборы', 'Личный опыт'], render: noteCard, search: 'Найти заметку…' } };
-    const c = configs[type]; activeNav(c.key); const cards = c.items.map(c.render).join(''); return pageFrame(c.kicker, c.title, c.desc, `${c.intro || ''}<div class="catalog-toolbar"><label class="search-wrap"><span class="search-icon">⌕</span><input id="catalog-search" type="search" placeholder="${c.search}" autocomplete="off" aria-label="Поиск"></label><div class="filter-list" id="catalog-filters">${c.cats.map((x, i) => `<button class="filter-chip ${i === 0 ? 'active' : ''}" data-filter="${esc(x)}">${esc(x)}</button>`).join('')}</div></div><div class="results-line"><span id="results-count">Найдено: ${c.items.length}</span><span>${type === 'prompts' ? 'Ищем по названию, описанию и содержанию' : 'Каталог обновляется'}</span></div><div class="grid" id="catalog-grid">${cards || emptyState('✳', 'Здесь пока тихо', 'Новые материалы скоро появятся.')}</div>`)
+    const configs = { experiments: { key: 'experiments', kicker: '01 / Практика', title: 'Эксперименты', desc: 'Сайты, генераторы, мини-приложения и другие проекты. Здесь идеи превращаются в работающие штуки.', items: DATA.experiments, cats: ['Все', 'Сайты', 'Веб-приложения', 'Генераторы', 'Игры', 'Видео и изображения', 'Другие'], render: experimentCard, search: 'Найти эксперимент…' }, prompts: { key: 'prompts', kicker: '02 / В помощь', title: 'Библиотека промптов', desc: 'Готовые запросы и инструменты, которые помогают быстрее получать от ИИ полезный и предсказуемый результат.', items: DATA.prompts, cats: ['Все', 'Избранное', ...Array.from(new Set(DATA.prompts.map(x => x.category).filter(Boolean)))], render: promptCard, search: 'Найти промпт…', intro: promptCatalogIntro() }, tools: { key: 'tools', kicker: '03 / Арсенал', title: 'ИИ-инструменты', desc: 'Сервисы, которые помогают придумывать, создавать и проверять цифровые проекты. Здесь собраны инструменты, которые мы используем и постепенно тестируем в лаборатории.', items: DATA.tools, cats: ['Все', ...Array.from(new Set(DATA.tools.map(x => x.category).filter(Boolean)))], render: toolCard, search: 'Найти инструмент…', intro: `<div class="tool-catalog-intro"><div class="tool-catalog-intro-copy"><span class="tool-catalog-overline">DIGITAL NONSENSE / TOOLKIT</span><h2>Не коллекционируем сервисы — ищем полезные инструменты.</h2><p>В каталоге — нейросети и платформы, которые помогают превращать идеи в реальные цифровые проекты. Добавляем новые сервисы по мере знакомства и экспериментов.</p></div><div class="tool-catalog-stat"><strong>${String(DATA.tools.length).padStart(2, '0')}</strong><span>инструмента<br>в каталоге</span><i>${uiIcon('chart')}</i></div></div>${toolTaskFinder()}` }, notes: { key: 'notes', kicker: '04 / Заметки из лаборатории', title: 'Заметки и разборы', desc: 'Истории создания, инструкции, наблюдения и практические выводы из цифровых экспериментов.', items: newestFirst(DATA.notes), cats: ['Все', 'История создания', 'Инструкции', 'Разборы', 'Личный опыт'], render: noteCard, search: 'Найти заметку…' } };
+    const c = configs[type]; activeNav(c.key); const cards = c.items.map(c.render).join(''); return pageFrame(c.kicker, c.title, c.desc, `${c.intro || ''}<div class="catalog-toolbar"><label class="search-wrap"><span class="search-icon">⌕</span><input id="catalog-search" type="search" placeholder="${c.search}" autocomplete="off" aria-label="Поиск"></label><div class="filter-list" id="catalog-filters">${c.cats.map((x, i) => `<button class="filter-chip ${i === 0 ? 'active' : ''}" data-filter="${esc(x)}">${esc(x)}</button>`).join('')}</div></div><div class="results-line"><span id="results-count">Найдено: ${c.items.length}</span><span>${type === 'prompts' ? 'Ищем по названию, описанию и содержанию' : 'Каталог обновляется'}</span></div><div class="grid" id="catalog-grid">${cards || emptyState(uiIcon('blocks'), 'Здесь пока тихо', 'Новые материалы скоро появятся.')}</div>`)
   }
   function renderExperimentSection(section) {
     if (!section || !section.type) return '';
@@ -719,7 +735,7 @@
     if (section.type === 'features') return `<div class="neon-feature-grid">${items.map(item => `<div class="neon-feature"><span>${esc(item.label || '')}</span><h3>${esc(item.title || '')}</h3><p>${esc(item.text || '')}</p></div>`).join('')}</div>`;
     if (section.type === 'process') return `<div class="neon-process-list">${items.map(item => `<div><b>${esc(item.number || '')}</b><p><strong>${esc(item.title || '')}</strong><span>${esc(item.text || '')}</span></p></div>`).join('')}</div>`;
     if (section.type === 'prompt') return `<div class="neon-prompt-panel${section.secondary ? ' neon-prompt-panel-secondary' : ''}"><div class="neon-prompt-head"><div><span class="eyebrow">${esc(section.label || 'ПРОМПТ')}</span><h3>${esc(section.title || '')}</h3></div><button class="button button-outline" type="button" data-copy-neon-prompt="${esc(section.key || '')}">⧉ Скопировать</button></div><pre class="neon-prompt" data-neon-prompt="${esc(section.key || '')}">${esc(section.text || '')}</pre></div>`;
-    if (section.type === 'learning-note') return `<div class="neon-learning-note"><span>✳</span><p><strong>${esc(section.title || '')}</strong>${esc(section.text || '')}</p></div>`;
+    if (section.type === 'learning-note') return `<div class="neon-learning-note"><span>${uiIcon('book')}</span><p><strong>${esc(section.title || '')}</strong>${esc(section.text || '')}</p></div>`;
     if (section.type === 'fiction-note') return `<p class="neon-fiction-note">${esc(section.text || '')}</p>`;
     return '';
   }
@@ -829,7 +845,7 @@
     return pageFrame(kicker, esc(x.title), esc(x.description), `<div class="article-layout note-article-layout"><article class="article-card note-article-card"><div class="note-meta"><span>${formatDate(x.date)}</span><span>${esc(x.readTime)}</span><span>${esc(x.category)}</span></div><div class="note-article-body">${body}${cta}</div></article><aside class="article-aside"><h3>Из лаборатории</h3><p>Практические инструкции, разборы и личные выводы из экспериментов с ИИ. Сохраняй то, что пригодится в следующем проекте.</p><a class="text-link" href="#/notes">← Все заметки</a></aside></div>`);
   }
   function savedPage() { activeNav(''); const groups = [['experiments', 'Эксперименты', DATA.experiments, experimentCard], ['prompts', 'Промпты', DATA.prompts, promptCard], ['tools', 'Инструменты', DATA.tools, toolCard]]; let html = ''; groups.forEach(([type, label, items, render]) => { const matches = items.filter(x => isSaved(type, x.id)); if (matches.length) html += `<section class="section"><div class="section-heading"><div><span class="eyebrow">ИЗБРАННОЕ</span><h2>${label}</h2></div></div><div class="grid">${matches.map(render).join('')}</div></section>` }); return pageFrame('ВАША КОЛЛЕКЦИЯ', 'Избранное', 'Сохраняй проекты и промпты, к которым хочется вернуться.', html || emptyState('♡', 'Пока ничего не сохранено', 'Нажимай на сердечко в карточках, чтобы собрать свою коллекцию.')) }
-  function about() { activeNav(''); return pageFrame('О ПРОЕКТЕ', 'Цифровое баловство — лаборатория цифровых экспериментов.', 'Здесь мы проверяем, что можно создать с помощью искусственного интеллекта. Делаем сайты, веб-приложения, изображения, видео и другие цифровые проекты.', `<div class="about-grid"><section class="about-panel"><h2>Не просто читаем — пробуем.</h2><p>«Цифровое баловство» — авторская площадка для экспериментов с нейросетями и цифровыми инструментами. Здесь появляются реальные разработки, полезные находки, промпты и истории о том, что получилось, а что пришлось переделывать.</p><p>Главная идея простая: интересную задумку можно попробовать воплотить, даже если раньше ты не занимался разработкой профессионально.</p><a class="button" href="https://t.me/digital_nonsense" target="_blank" rel="noopener noreferrer">Зайти в Telegram ↗</a></section><section class="about-panel"><h2>Принципы лаборатории</h2><div class="principle-list"><div class="principle"><div class="principle-icon">🧪</div><div><strong>Экспериментируем</strong><span>Проверяем идеи на практике, а не только обсуждаем их.</span></div></div><div class="principle"><div class="principle-icon">🛠️</div><div><strong>Показываем процесс</strong><span>Рассказываем об инструментах, решениях и ошибках.</span></div></div><div class="principle"><div class="principle-icon">🧠</div><div><strong>Делимся находками</strong><span>Собираем полезные промпты и сервисы в одном месте.</span></div></div><div class="principle"><div class="principle-icon">✳</div><div><strong>Не боимся странных идей</strong><span>Иногда самый интересный результат начинается с абсурда.</span></div></div></div></section></div>`) }
+  function about() { activeNav(''); return pageFrame('О ПРОЕКТЕ', 'Цифровое баловство — лаборатория цифровых экспериментов.', 'Здесь мы проверяем, что можно создать с помощью искусственного интеллекта. Делаем сайты, веб-приложения, изображения, видео и другие цифровые проекты.', `<div class="about-grid"><section class="about-panel"><h2>Не просто читаем — пробуем.</h2><p>«Цифровое баловство» — авторская площадка для экспериментов с нейросетями и цифровыми инструментами. Здесь появляются реальные разработки, полезные находки, промпты и истории о том, что получилось, а что пришлось переделывать.</p><p>Главная идея простая: интересную задумку можно попробовать воплотить, даже если раньше ты не занимался разработкой профессионально.</p><a class="button" href="https://t.me/digital_nonsense" target="_blank" rel="noopener noreferrer">Зайти в Telegram ↗</a></section><section class="about-panel"><h2>Принципы лаборатории</h2><div class="principle-list"><div class="principle"><div class="principle-icon">🧪</div><div><strong>Экспериментируем</strong><span>Проверяем идеи на практике, а не только обсуждаем их.</span></div></div><div class="principle"><div class="principle-icon">🛠️</div><div><strong>Показываем процесс</strong><span>Рассказываем об инструментах, решениях и ошибках.</span></div></div><div class="principle"><div class="principle-icon">🧠</div><div><strong>Делимся находками</strong><span>Собираем полезные промпты и сервисы в одном месте.</span></div></div><div class="principle"><div class="principle-icon">${uiIcon('lightbulb')}</div><div><strong>Не боимся странных идей</strong><span>Иногда самый интересный результат начинается с абсурда.</span></div></div></div></section></div>`) }
   function notFound() { activeNav(''); return pageFrame('404 / НЕ НАШЛИ', 'Кажется, эта идея потерялась.', 'Такой страницы пока нет. Возможно, она ещё только ждёт своего эксперимента.', `<a class="button" href="#/">Вернуться на главную ↗</a>`) }
   function render() { closeMenu(); updateSavedCount(); const r = route(); if (!r.length) { app.innerHTML = home(); return } if (r[0] === 'experiments' && r.length === 1) { app.innerHTML = catalogPage('experiments'); bindCatalog('experiments'); return } if (r[0] === 'prompts') { app.innerHTML = catalogPage('prompts'); bindCatalog('prompts'); return } if (r[0] === 'tools') { app.innerHTML = catalogPage('tools'); bindCatalog('tools'); return } if (r[0] === 'tool' && r[1]) { app.innerHTML = renderToolDetail(r[1]); bindToolDetail(r[1]); return } if (r[0] === 'notes' && r.length === 1) { app.innerHTML = catalogPage('notes'); bindCatalog('notes'); return } if (r[0] === 'notes' && r[1]) { app.innerHTML = renderNote(r[1]); return } if (r[0] === 'experiment' && r[1]) { app.innerHTML = renderExperimentDetail(r[1]); return } if (r[0] === 'saved') { app.innerHTML = savedPage(); return } if (r[0] === 'about') { app.innerHTML = about(); return } app.innerHTML = notFound() }
   function bindCatalog(type) {
@@ -849,7 +865,7 @@
       const matches = cfg.items.filter(x => (filter === 'Все' || (type === 'prompts' && filter === 'Избранное' ? isSaved('prompts', x.id) : cfg.category(x) === filter)) && cfg.field(x).toLowerCase().includes(term) && (!preset || toolMatchesTask(x, preset)));
       currentMatches = matches;
       if (matches.length) { grid.innerHTML = matches.map(cfg.render).join('') }
-      else if (preset) { grid.innerHTML = emptyState('✳', 'Пока не нашли подходящие инструменты', 'Сбрось выбор задачи или измени поисковый запрос и категорию.') }
+      else if (preset) { grid.innerHTML = emptyState(uiIcon('search'), 'Пока не нашли подходящие инструменты', 'Сбрось выбор задачи или измени поисковый запрос и категорию.') }
       else { grid.innerHTML = emptyState('⌕', 'Ничего не найдено', 'Попробуй изменить запрос или выбрать другую категорию.') }
       count.textContent = `Найдено: ${matches.length}`;
       if (taskStatus) {
