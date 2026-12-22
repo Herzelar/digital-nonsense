@@ -1,0 +1,26 @@
+DIGITAL NONSENSE — AI TOOL ICON SOURCES
+=======================================
+
+Downloaded by migrate-tool-logos-v3.0.js (hotfix 3.0.1) on 2026-12-22T00:06:20.630Z.
+Lobe Icons static SVG package: @lobehub/icons-static-svg@1.107.0 (MIT License).
+Simple Icons package: simple-icons@16.15.0 (project under CC0; per-icon trademark and license details still apply).
+https://github.com/lobehub/lobe-icons
+https://www.npmjs.com/package/@lobehub/icons-static-svg
+
+Individual source used for each asset (first successful URL):
+ChatGPT: https://unpkg.com/@lobehub/icons-static-svg@1.107.0/icons/openai.svg -> assets/tools/chatgpt.svg
+Bolt: https://bolt.new/static/favicon.svg -> assets/tools/bolt.svg
+Claude: https://unpkg.com/@lobehub/icons-static-svg@1.107.0/icons/claude-color.svg -> assets/tools/claude.svg
+ElevenLabs: https://cdn.jsdelivr.net/npm/simple-icons@16.15.0/icons/elevenlabs.svg -> assets/tools/elevenlabs.svg
+Google AI Studio: https://unpkg.com/@lobehub/icons-static-svg@1.107.0/icons/aistudio.svg -> assets/tools/google-ai-studio.svg
+Google Gemini: https://unpkg.com/@lobehub/icons-static-svg@1.107.0/icons/gemini-color.svg -> assets/tools/gemini.svg
+Kling AI: https://unpkg.com/@lobehub/icons-static-svg@1.107.0/icons/kling-color.svg -> assets/tools/kling.svg
+DeepSeek: https://unpkg.com/@lobehub/icons-static-svg@1.107.0/icons/deepseek-color.svg -> assets/tools/deepseek.svg
+Grok: https://unpkg.com/@lobehub/icons-static-svg@1.107.0/icons/grok.svg -> assets/tools/grok.svg
+Qwen: https://unpkg.com/@lobehub/icons-static-svg@1.107.0/icons/qwen-color.svg -> assets/tools/qwen.svg
+
+Brand logos and trademarks remain the property of their respective owners.
+They are included only to identify the corresponding services; no affiliation or endorsement is implied.
+Bolt icon is downloaded from Bolt.new official static favicon, or the configured logo extractor fallback.
+Simple Icons license/disclaimer: https://github.com/simple-icons/simple-icons#readme and https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md
+Google AI Studio icon uses the Lobe Icons slug aistudio.svg (not ai-studio.svg), with raw GitHub/jsDelivr mirrors and Google-hosted PNG/ICO fallbacks.

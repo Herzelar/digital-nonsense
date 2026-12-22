@@ -429,6 +429,11 @@
       </div>
     </article>`
   }
+  function toolLogoMarkup(x){
+    const fallback=esc(x.icon||String(x.name||'?').slice(0,1));
+    if(!x.logo)return `<span class="tool-logo-fallback">${fallback}</span>`;
+    return `<img class="tool-logo-img" src="${esc(x.logo)}" alt="" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="tool-logo-fallback" hidden aria-hidden="true">${fallback}</span>`;
+  }
   function toolCard(x){
     const kind=({'Универсальные помощники':'assistant','Разработка сайтов':'builder','Генерация изображений':'image','Генерация видео':'video','Музыка и звук':'audio'})[x.category]||'other';
     const host=(()=>{try{return new URL(x.url).hostname.replace(/^www\./,'')}catch{return x.url||''}})();
@@ -442,7 +447,7 @@
         <div class="tool-card-orbit tool-card-orbit-b" aria-hidden="true"></div>
         <div class="tool-card-visual-top"><span class="tool-card-index"><i></i> TOOL / ${index}</span><span class="tool-card-visual-label">${esc(x.badge||'DIGITAL TOOLKIT')}</span></div>
         ${saveButton('tools',x.id).replace('save-button','save-button tool-save')}
-        <div class="tool-brand-mark"><span>${esc(x.icon||String(x.name||'?').slice(0,1))}</span></div>
+        <div class="tool-brand-mark" aria-hidden="true">${toolLogoMarkup(x)}</div>
         <div class="tool-card-visual-bottom"><span>${esc(host)}</span><span>READY TO EXPLORE ↗</span></div>
       </div>
       <div class="tool-card-content">
@@ -687,7 +692,7 @@
     const extraSource=info.extraSourceUrl?`<a href="${esc(info.extraSourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(info.extraSourceLabel||'Дополнительная справка')} ↗</a>`:'';
     return pageFrame(`ИИ-ИНСТРУМЕНТ / ${esc(x.badge||'TOOLKIT')}`,esc(x.name),esc(x.description),`
       <div class="tool-detail-hero">
-        <div class="tool-detail-brand tool-card--${({'Универсальные помощники':'assistant','Разработка сайтов':'builder','Генерация изображений':'image','Генерация видео':'video','Музыка и звук':'audio'})[x.category]||'other'}"><span>${esc(x.icon||String(x.name||'?').slice(0,1))}</span></div>
+        <div class="tool-detail-brand tool-card--${({'Универсальные помощники':'assistant','Разработка сайтов':'builder','Генерация изображений':'image','Генерация видео':'video','Музыка и звук':'audio'})[x.category]||'other'}" aria-hidden="true">${toolLogoMarkup(x)}</div>
         <div class="tool-detail-main"><div class="tool-detail-meta"><span class="tag">${esc(x.category||'ИИ-инструмент')}</span><span class="tool-use-label">${esc(x.label||'В каталоге')}</span></div><p>${esc(x.focus||x.description)}</p><div class="tool-detail-actions"><a class="button" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Перейти на сайт сервиса ↗</a><button class="button button-outline" data-save-type="tools" data-save-id="${esc(x.id)}">${isSaved('tools',x.id)?'♥ В избранном':'♡ В избранное'}</button></div></div>
       </div>
       <div class="tool-detail-layout">
@@ -701,7 +706,7 @@
           <section class="tool-detail-section"><span class="eyebrow">БЫСТРЫЙ СТАРТ</span><h2>Как начать работу</h2><ol class="tool-start-list"><li><strong>Открой сервис.</strong><span>Перейди на официальный сайт по кнопке выше и выбери доступный режим работы.</span></li><li><strong>Сформулируй задачу.</strong><span>Опиши желаемый результат, добавь контекст и необходимые исходные материалы.</span></li><li><strong>Уточни результат.</strong><span>Попроси сервис внести правки, сравни варианты и проверь итог перед использованием.</span></li></ol></section>
           <div class="tool-detail-bottom-cta"><div><strong>Готов попробовать ${esc(x.name)}?</strong><span>Открой сервис и проверь его на собственной задаче.</span></div><a class="button" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Запустить ↗</a></div>
         </article>
-        <aside class="article-aside tool-detail-aside"><div class="tool-aside-mark">${esc(x.icon||'✳')}</div><h3>${esc(x.name)}</h3><p><strong>Категория:</strong><br>${esc(x.category||'Не указана')}</p><p><strong>Официальный сайт:</strong><br><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(host)} ↗</a></p><p><strong>В каталоге:</strong><br>${String(DATA.tools.findIndex(item=>item.id===x.id)+1).padStart(2,'0')} / ${String(DATA.tools.length).padStart(2,'0')}</p><p><strong>Справка обновлена:</strong><br>20.12.2026</p><a class="text-link" href="#/tools">← Все ИИ-инструменты</a></aside>
+        <aside class="article-aside tool-detail-aside"><div class="tool-aside-mark" aria-hidden="true">${toolLogoMarkup(x)}</div><h3>${esc(x.name)}</h3><p><strong>Категория:</strong><br>${esc(x.category||'Не указана')}</p><p><strong>Официальный сайт:</strong><br><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(host)} ↗</a></p><p><strong>В каталоге:</strong><br>${String(DATA.tools.findIndex(item=>item.id===x.id)+1).padStart(2,'0')} / ${String(DATA.tools.length).padStart(2,'0')}</p><p><strong>Справка обновлена:</strong><br>20.12.2026</p><a class="text-link" href="#/tools">← Все ИИ-инструменты</a></aside>
       </div>
       ${relatedMarkup}
       ${relatedToolsMarkup}

@@ -1,4 +1,4 @@
-/* Контент сайта. Добавляйте и редактируйте записи в соответствующих массивах. */
+/* Digital Nonsense — site content data. Edit records here; app.js renders them. */
 window.SITE_DATA = {
   "experiments": [
     {
@@ -496,7 +496,8 @@ window.SITE_DATA = {
         "Подготовка ТЗ",
         "Работа с текстами",
         "Анализ материалов"
-      ]
+      ],
+      "logo": "assets/tools/chatgpt.svg"
     },
     {
       "id": "bolt",
@@ -514,7 +515,8 @@ window.SITE_DATA = {
         "Прототипирование",
         "Веб-приложения",
         "Итерации интерфейса"
-      ]
+      ],
+      "logo": "assets/tools/bolt.svg"
     },
     {
       "id": "claude",
@@ -532,7 +534,8 @@ window.SITE_DATA = {
         "Анализ документов",
         "Исследования",
         "Подготовка материалов"
-      ]
+      ],
+      "logo": "assets/tools/claude.svg"
     },
     {
       "id": "elevenlabs",
@@ -550,7 +553,8 @@ window.SITE_DATA = {
         "Голоса для видео",
         "Дубляж",
         "Генерация аудио"
-      ]
+      ],
+      "logo": "assets/tools/elevenlabs.svg"
     },
     {
       "id": "google-ai-studio",
@@ -568,7 +572,8 @@ window.SITE_DATA = {
         "Тестирование моделей",
         "Работа с API",
         "Эксперименты с промптами"
-      ]
+      ],
+      "logo": "assets/tools/google-ai-studio.svg"
     },
     {
       "id": "gemini",
@@ -586,7 +591,8 @@ window.SITE_DATA = {
         "Анализ документов",
         "Исследования",
         "Генерация изображений"
-      ]
+      ],
+      "logo": "assets/tools/gemini.svg"
     },
     {
       "id": "kling-ai",
@@ -604,7 +610,8 @@ window.SITE_DATA = {
         "Image-to-Video",
         "Генерация изображений",
         "Анимация персонажей"
-      ]
+      ],
+      "logo": "assets/tools/kling.svg"
     },
     {
       "id": "deepseek",
@@ -622,7 +629,8 @@ window.SITE_DATA = {
         "Программирование",
         "Анализ информации",
         "Исследования"
-      ]
+      ],
+      "logo": "assets/tools/deepseek.svg"
     },
     {
       "id": "grok",
@@ -640,7 +648,8 @@ window.SITE_DATA = {
         "Анализ информации",
         "Работа с изображениями",
         "Генерация видео"
-      ]
+      ],
+      "logo": "assets/tools/grok.svg"
     },
     {
       "id": "qwen",
@@ -658,7 +667,8 @@ window.SITE_DATA = {
         "Программирование",
         "Deep Research",
         "Создание изображений и видео"
-      ]
+      ],
+      "logo": "assets/tools/qwen.svg"
     }
   ],
   "notes": [
