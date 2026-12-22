@@ -354,6 +354,8 @@
   const savedCount = document.getElementById('saved-count');
   const menuToggle = document.getElementById('mobile-menu-toggle');
   const nav = document.getElementById('primary-nav');
+  const siteHeader = document.querySelector('.site-header');
+  const backToTop = document.getElementById('back-to-top');
   const STORE_KEY = 'digitalPlaygroundSavedV1';
   let saved = loadSaved();
   let toastTimer;
@@ -387,6 +389,64 @@
   }
   function activeNav(key) { document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === key)) }
   function closeMenu() { nav.classList.remove('open'); menuToggle.setAttribute('aria-expanded', 'false'); menuToggle.setAttribute('aria-label', 'Открыть меню') }
+
+  // Long-page shortcut and mobile hide-on-down / reveal-on-up navigation.
+  let lastScrollY = window.scrollY || 0;
+  let scrollUiFrame = 0;
+  const mobileNavMedia = window.matchMedia('(max-width: 780px)');
+  const reducedMotionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function updateScrollUi() {
+    const currentY = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 0;
+    const documentHeight = Math.max(
+      document.documentElement.scrollHeight,
+      document.body ? document.body.scrollHeight : 0
+    );
+    const isLongPage = documentHeight - viewportHeight > Math.min(520, viewportHeight * 0.65);
+
+    if (backToTop) {
+      const showBackToTop = isLongPage && currentY > Math.max(320, viewportHeight * 0.35);
+      backToTop.classList.toggle('is-visible', showBackToTop);
+      backToTop.setAttribute('aria-hidden', String(!showBackToTop));
+      backToTop.tabIndex = showBackToTop ? 0 : -1;
+    }
+
+    if (siteHeader) {
+      if (!mobileNavMedia.matches || currentY <= 72 || nav.classList.contains('open')) {
+        siteHeader.classList.remove('is-scroll-hidden');
+      } else if (currentY > lastScrollY + 7) {
+        siteHeader.classList.add('is-scroll-hidden');
+      } else if (currentY < lastScrollY - 7) {
+        siteHeader.classList.remove('is-scroll-hidden');
+      }
+    }
+    lastScrollY = currentY;
+  }
+
+  function queueScrollUi() {
+    if (scrollUiFrame) return;
+    scrollUiFrame = window.requestAnimationFrame(() => {
+      scrollUiFrame = 0;
+      updateScrollUi();
+    });
+  }
+
+  window.addEventListener('scroll', queueScrollUi, { passive: true });
+  window.addEventListener('resize', () => {
+    lastScrollY = window.scrollY || 0;
+    updateScrollUi();
+  }, { passive: true });
+  if (backToTop) {
+    backToTop.addEventListener('click', () => {
+      siteHeader?.classList.remove('is-scroll-hidden');
+      if (nav.classList.contains('open')) closeMenu();
+      window.scrollTo({ top: 0, behavior: reducedMotionMedia.matches ? 'auto' : 'smooth' });
+    });
+  }
+  const appContentObserver = new MutationObserver(queueScrollUi);
+  appContentObserver.observe(app, { childList: true, subtree: true });
+
   function pageFrame(kicker, title, description, content) { return `<section class="page"><div class="page-heading"><span class="eyebrow">${esc(kicker)}</span><h1>${title}</h1><p>${description}</p></div>${content}</section>` }
   function saveButton(type, id) { const on = isSaved(type, id); return `<button class="save-button ${on ? 'saved' : ''}" data-save-type="${type}" data-save-id="${esc(id)}" aria-label="${on ? 'Убрать из' : 'Добавить в'} избранное" title="${on ? 'Убрать из' : 'Добавить в'} избранное">${on ? '♥' : '♡'}</button>` }
   const EXPERIMENT_COVERS = {
@@ -973,7 +1033,8 @@
     const madPromptCopy = e.target.closest('[data-copy-mad-prompt]');
     if (madPromptCopy) { const key = madPromptCopy.dataset.copyMadPrompt; const prompt = document.querySelector(`[data-mad-prompt-text=\"${key}\"]`); if (prompt) copyText(prompt.textContent); return }
   });
-  menuToggle.addEventListener('click', () => { const open = !nav.classList.contains('open'); nav.classList.toggle('open', open); menuToggle.setAttribute('aria-expanded', String(open)); menuToggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню') });
-  nav.addEventListener('click', e => { if (e.target.closest('a')) closeMenu() }); window.addEventListener('hashchange', () => { render(); window.scrollTo({ top: 0, behavior: 'smooth' }) });
+  menuToggle.addEventListener('click', () => { const open = !nav.classList.contains('open'); nav.classList.toggle('open', open); if (open) siteHeader?.classList.remove('is-scroll-hidden'); menuToggle.setAttribute('aria-expanded', String(open)); menuToggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню') });
+  nav.addEventListener('click', e => { if (e.target.closest('a')) closeMenu() }); window.addEventListener('hashchange', () => { render(); siteHeader?.classList.remove('is-scroll-hidden'); window.scrollTo({ top: 0, behavior: reducedMotionMedia.matches ? 'auto' : 'smooth' }); queueScrollUi() });
   updateSavedCount(); render();
+  queueScrollUi();
 })();
