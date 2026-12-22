@@ -8554,3 +8554,124 @@ body {
     transition: none !important;
   }
 }
+
+/* Digital Nonsense 3.5.1 — stronger homepage metric typography */
+.home-page .hero-metrics {
+  gap: 24px;
+  padding: 22px 26px;
+}
+
+.home-page .metric-item {
+  gap: 13px;
+}
+
+.home-page .metric-value {
+  font-size: 33px;
+  line-height: 1;
+  letter-spacing: -.075em;
+}
+
+.home-page .metric-copy strong {
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 800;
+}
+
+.home-page .metric-copy small {
+  margin-top: 4px;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.home-page .metric-note {
+  font-size: 10px;
+}
+
+.home-page .metric-spark .ui-symbol {
+  width: 17px;
+  height: 17px;
+}
+
+@media(max-width:1000px) {
+  .home-page .hero-metrics {
+    gap: 16px;
+    padding: 19px 20px;
+  }
+
+  .home-page .metric-value {
+    font-size: 30px;
+  }
+
+  .home-page .metric-copy strong {
+    font-size: 12px;
+  }
+
+  .home-page .metric-copy small {
+    font-size: 9.5px;
+  }
+}
+
+@media(max-width:560px) {
+  .home-page .hero-metrics {
+    grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr) 1px minmax(0, 1fr);
+    align-items: stretch;
+    gap: 7px;
+    padding: 15px 9px 14px;
+  }
+
+  .home-page .metric-item {
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+  }
+
+  .home-page .metric-value {
+    font-size: 25px;
+  }
+
+  .home-page .metric-copy {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .home-page .metric-copy strong {
+    font-size: 10px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .home-page .metric-copy small {
+    margin-top: 3px;
+    font-size: 8.5px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .home-page .metric-divider {
+    height: auto;
+    min-height: 47px;
+    align-self: center;
+  }
+}
+
+@media(max-width:370px) {
+  .home-page .hero-metrics {
+    gap: 5px;
+    padding-inline: 7px;
+  }
+
+  .home-page .metric-value {
+    font-size: 23px;
+  }
+
+  .home-page .metric-copy strong {
+    font-size: 9px;
+  }
+
+  .home-page .metric-copy small {
+    font-size: 8px;
+  }
+}
