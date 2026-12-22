@@ -662,127 +662,6 @@
     try { window.sessionStorage?.setItem(storageKey, signature) } catch (_error) { }
     return selected;
   }
-  const USE_CASE_ROUTES = [
-    {
-      id: 'website', number: '01', icon: 'monitor', accent: 'cyan',
-      label: 'Сайты и веб-приложения', title: 'Сделать сайт или лендинг',
-      description: 'От первой задумки до опубликованной страницы: структура, тексты, сборка и проверка перед запуском.',
-      tools: ['bolt', 'google-ai-studio', 'chatgpt'],
-      prompts: ['site-brief', 'app-structure', 'landing-page-copy', 'ui-review', 'website-audit', 'no-code-product-spec'],
-      experiments: ['neon-overdrive'],
-      notes: ['bolt-prompt-blueprint', 'bolt-to-github-pages', 'neon-overdrive-design-breakdown', 'ai-landing-quality-checklist', 'safe-ai-site-iterations'],
-      steps: [
-        { icon: 'clipboard-list', title: 'Сформулируй задачу', text: 'Собери идею, аудиторию, страницы и обязательные функции в понятное ТЗ.' },
-        { icon: 'hammer', title: 'Собери первую версию', text: 'Выбери платформу, подготовь структуру и преврати описание в рабочий прототип.' },
-        { icon: 'rocket', title: 'Проверь и опубликуй', text: 'Пройди мобильные сценарии, проверь ссылки и кнопки, затем выложи сайт.' }
-      ]
-    },
-    {
-      id: 'images', number: '02', icon: 'image', accent: 'violet',
-      label: 'Изображения и визуал', title: 'Создать изображение или дизайн',
-      description: 'Подготовь выразительный визуальный запрос, задай стиль и композицию, а затем доработай результат.',
-      tools: ['chatgpt', 'gemini', 'kling-ai', 'grok', 'qwen'],
-      prompts: ['image-from-brief', 'image-edit-task', 'character-consistency'],
-      experiments: ['mad-ideas'],
-      notes: [],
-      steps: [
-        { icon: 'palette', title: 'Опиши визуальную идею', text: 'Укажи объект, настроение, композицию, свет, цвет и формат изображения.' },
-        { icon: 'image-plus', title: 'Создай варианты', text: 'Проверь несколько формулировок и выбери направление, которое лучше передаёт замысел.' },
-        { icon: 'wand-sparkles', title: 'Уточни детали', text: 'Исправь конкретные элементы, сохраняя всё, что уже получилось удачно.' }
-      ]
-    },
-    {
-      id: 'video', number: '03', icon: 'video', accent: 'pink',
-      label: 'Видео и анимация', title: 'Сделать короткое видео',
-      description: 'Придумай концепцию, разбей её на сцены, подготовь запросы для генерации и добавь озвучку.',
-      tools: ['kling-ai', 'grok', 'qwen', 'elevenlabs'],
-      prompts: ['short-video', 'video-storyboard', 'video-generation-shot', 'shorts-hooks'],
-      experiments: [],
-      notes: [],
-      steps: [
-        { icon: 'clapperboard', title: 'Придумай сюжет', text: 'Определи цель ролика, аудиторию, длительность и главную мысль.' },
-        { icon: 'film', title: 'Разложи на сцены', text: 'Подготовь раскадровку, движение камеры, действие и визуальные детали каждого кадра.' },
-        { icon: 'audio-lines', title: 'Собери финальную версию', text: 'Сгенерируй сцены, добавь озвучку и проверь ритм и последовательность.' }
-      ]
-    },
-    {
-      id: 'content', number: '04', icon: 'message-square-text', accent: 'mint',
-      label: 'Тексты и контент', title: 'Подготовить тексты и публикации',
-      description: 'От идеи и позиционирования до поста, контент-плана или готового материала для публикации.',
-      tools: ['chatgpt', 'claude', 'gemini', 'qwen'],
-      prompts: ['telegram-post', 'telegram-content-plan', 'repurpose-content', 'brand-voice', 'product-card', 'offer-positioning', 'document-review'],
-      experiments: ['mad-ideas'],
-      notes: ['first-experiment', 'ai-project-human-role'],
-      steps: [
-        { icon: 'lightbulb', title: 'Найди основную мысль', text: 'Сформулируй, для кого материал, какую пользу он даёт и что читатель должен понять.' },
-        { icon: 'pen-line', title: 'Подготовь черновик', text: 'Выбери формат, тон и структуру, затем создай первый вариант текста.' },
-        { icon: 'check-check', title: 'Отредактируй и адаптируй', text: 'Убери общие фразы, проверь факты и подготовь версии под разные площадки.' }
-      ]
-    },
-    {
-      id: 'research', number: '05', icon: 'search-check', accent: 'blue',
-      label: 'Исследование и анализ', title: 'Разобраться в теме или принять решение',
-      description: 'Собери информацию, сравни варианты, проверь источники и преврати разрозненные данные в понятные выводы.',
-      tools: ['chatgpt', 'claude', 'deepseek', 'gemini', 'grok', 'qwen'],
-      prompts: ['research-sources', 'compare-decisions', 'spreadsheet-analysis', 'document-review', 'study-tutor', 'quiz-generator', 'business-validation'],
-      experiments: [],
-      notes: ['ai-project-human-role', 'safe-ai-site-iterations'],
-      steps: [
-        { icon: 'scan-search', title: 'Поставь исследовательский вопрос', text: 'Определи, что именно нужно выяснить, какие данные важны и что уже известно.' },
-        { icon: 'database', title: 'Собери и сравни факты', text: 'Разделяй подтверждённые сведения, мнения и гипотезы; фиксируй источники и даты.' },
-        { icon: 'list-checks', title: 'Сформулируй выводы', text: 'Сравни варианты по критериям, обозначь ограничения и предложи следующие действия.' }
-      ]
-    }
-  ];
-
-  function routeMaterials(route) {
-    const byIds = (items, ids) => ids.map(id => items.find(item => item.id === id)).filter(Boolean);
-    return {
-      tools: byIds(DATA.tools, route.tools || []),
-      prompts: byIds(DATA.prompts, route.prompts || []),
-      experiments: byIds(DATA.experiments, route.experiments || []),
-      notes: byIds(DATA.notes, route.notes || [])
-    };
-  }
-  function useCaseCard(route) {
-    return `<a class="usecase-card usecase-card--${route.accent}" href="#/route/${route.id}">
-      <div class="usecase-card-top"><span class="usecase-number">ROUTE / ${route.number}</span><span class="usecase-icon">${uiIcon(route.icon)}</span></div>
-      <span class="usecase-label">${esc(route.label)}</span>
-      <h3>${esc(route.title)}</h3>
-      <p>${esc(route.description)}</p>
-      <span class="usecase-card-bottom"><span>Открыть маршрут</span><span aria-hidden="true">↗</span></span>
-    </a>`;
-  }
-  function routeResourceSection(kicker, title, description, items, render, emptyText) {
-    if (!items.length) return '';
-    return `<section class="usecase-resource-section"><div class="usecase-section-heading"><div><span class="eyebrow">${kicker}</span><h2>${title}</h2><p>${description}</p></div><span class="usecase-resource-count">${String(items.length).padStart(2, '0')}</span></div><div class="grid">${items.map(render).join('')}</div></section>`;
-  }
-  function renderRoutes() {
-    activeNav('routes');
-    return pageFrame('ПРАКТИЧЕСКИЕ ПОДБОРКИ / 3.6', 'Полезные маршруты', 'Выбери, что хочешь создать или исследовать. Мы собрали инструменты, промпты и реальные примеры в последовательный путь от идеи до результата.', `
-      <div class="usecase-catalog-intro"><span class="usecase-intro-icon">${uiIcon('route')}</span><div><strong>Не нужно искать всё по отдельности.</strong><p>Каждая подборка связывает материалы Digital Nonsense вокруг одной задачи. Начни с первого шага, а затем переходи к инструментам, промптам и примерам.</p></div></div>
-      <div class="usecase-grid usecase-grid--catalog">${USE_CASE_ROUTES.map(useCaseCard).join('')}</div>
-      <div class="usecase-bottom-note"><span>${uiIcon('compass')}</span><p>Маршруты можно проходить целиком или забирать только те материалы, которые нужны сейчас.</p></div>
-    `);
-  }
-  function renderUseCaseRoute(id) {
-    const route = USE_CASE_ROUTES.find(item => item.id === id);
-    if (!route) return notFound();
-    activeNav('routes');
-    const materials = routeMaterials(route);
-    const stepMarkup = route.steps.map((step, index) => `<div class="usecase-step"><span class="usecase-step-number">0${index + 1}</span><span class="usecase-step-icon">${uiIcon(step.icon)}</span><div><h3>${esc(step.title)}</h3><p>${esc(step.text)}</p></div></div>`).join('');
-    const toolsMarkup = routeResourceSection('02 / ИНСТРУМЕНТЫ', 'Чем воспользоваться', 'Сервисы из каталога, которые подходят для этого маршрута.', materials.tools, toolCard);
-    const promptsMarkup = routeResourceSection('03 / ПРОМПТЫ', 'С чего начать работу', 'Готовые запросы — адаптируй их под свою задачу и копируй.', materials.prompts, promptCard);
-    const experimentsMarkup = routeResourceSection('04 / ПРИМЕРЫ', 'Посмотреть на практике', 'Эксперименты лаборатории, близкие к этому сценарию.', materials.experiments, experimentCard);
-    const notesMarkup = routeResourceSection('05 / ЗАМЕТКИ', 'Полезно прочитать', 'Инструкции, разборы и опыт, которые помогут пройти путь увереннее.', materials.notes, noteCard);
-    return pageFrame(`МАРШРУТ ${route.number} / ${esc(route.label)}`, esc(route.title), esc(route.description), `
-      <div class="usecase-detail-hero usecase-detail-hero--${route.accent}"><div class="usecase-detail-icon">${uiIcon(route.icon)}</div><div><span class="usecase-detail-kicker">DIGITAL NONSENSE / FIELD GUIDE</span><h2>${esc(route.label)}</h2><p>${esc(route.description)}</p></div><a class="usecase-back-link" href="#/routes">Все маршруты <span aria-hidden="true">↗</span></a></div>
-      <section class="usecase-steps-section"><div class="usecase-section-heading"><div><span class="eyebrow">01 / ПЛАН ДЕЙСТВИЙ</span><h2>Три шага от идеи к результату</h2><p>Не обязательно делать всё за один раз. Используй этапы как ориентир.</p></div><span class="usecase-resource-count">03</span></div><div class="usecase-steps">${stepMarkup}</div></section>
-      ${toolsMarkup}${promptsMarkup}${experimentsMarkup}${notesMarkup}
-      <div class="usecase-detail-footer"><div><span class="eyebrow">СЛЕДУЮЩИЙ ШАГ</span><h2>Хочешь попробовать другой сценарий?</h2><p>Посмотри остальные маршруты или вернись к каталогу материалов.</p></div><a class="button" href="#/routes">Все полезные маршруты <span aria-hidden="true">↗</span></a></div>
-    `);
-  }
-
   function home() {
     activeNav('home');
     const latestExperiments = newestFirst(DATA.experiments);
@@ -858,11 +737,6 @@
         <div class="metric-divider"></div>
         <div class="metric-item"><span class="metric-value">${String(DATA.tools.length).padStart(2, '0')}</span><span class="metric-copy"><strong>${pluralRu(DATA.tools.length, 'инструмент', 'инструмента', 'инструментов')}</strong><small>в рабочем арсенале</small></span></div>
         <div class="metric-note"><span class="metric-spark">${uiIcon('chart')}</span> Каталог постепенно растёт</div>
-      </section>
-
-      <section class="section home-section usecase-home-section">
-        <div class="section-heading"><div><span class="eyebrow">От задачи к результату</span><h2>Что хочешь создать?</h2><p>Выбери направление — мы собрали подходящие инструменты, промпты и примеры в одном маршруте.</p></div><a class="text-link" href="#/routes">Все маршруты <span aria-hidden="true">↗</span></a></div>
-        <div class="usecase-grid">${USE_CASE_ROUTES.map(useCaseCard).join('')}</div>
       </section>
 
       <section class="section home-section">
@@ -1071,7 +945,7 @@
   function savedPage() { activeNav(''); const groups = [['experiments', 'Эксперименты', DATA.experiments, experimentCard], ['prompts', 'Промпты', DATA.prompts, promptCard], ['tools', 'Инструменты', DATA.tools, toolCard]]; let html = ''; groups.forEach(([type, label, items, render]) => { const matches = items.filter(x => isSaved(type, x.id)); if (matches.length) html += `<section class="section"><div class="section-heading"><div><span class="eyebrow">ИЗБРАННОЕ</span><h2>${label}</h2></div></div><div class="grid">${matches.map(render).join('')}</div></section>` }); return pageFrame('ВАША КОЛЛЕКЦИЯ', 'Избранное', 'Сохраняй проекты и промпты, к которым хочется вернуться.', html || emptyState('♡', 'Пока ничего не сохранено', 'Нажимай на сердечко в карточках, чтобы собрать свою коллекцию.')) }
   function about() { activeNav(''); return pageFrame('О ПРОЕКТЕ', 'Цифровое баловство — лаборатория цифровых экспериментов.', 'Здесь мы проверяем, что можно создать с помощью искусственного интеллекта. Делаем сайты, веб-приложения, изображения, видео и другие цифровые проекты.', `<div class="about-grid"><section class="about-panel"><h2>Не просто читаем — пробуем.</h2><p>«Цифровое баловство» — авторская площадка для экспериментов с нейросетями и цифровыми инструментами. Здесь появляются реальные разработки, полезные находки, промпты и истории о том, что получилось, а что пришлось переделывать.</p><p>Главная идея простая: интересную задумку можно попробовать воплотить, даже если раньше ты не занимался разработкой профессионально.</p><a class="button" href="https://t.me/digital_nonsense" target="_blank" rel="noopener noreferrer">Зайти в Telegram ↗</a></section><section class="about-panel"><h2>Принципы лаборатории</h2><div class="principle-list"><div class="principle"><div class="principle-icon">🧪</div><div><strong>Экспериментируем</strong><span>Проверяем идеи на практике, а не только обсуждаем их.</span></div></div><div class="principle"><div class="principle-icon">🛠️</div><div><strong>Показываем процесс</strong><span>Рассказываем об инструментах, решениях и ошибках.</span></div></div><div class="principle"><div class="principle-icon">🧠</div><div><strong>Делимся находками</strong><span>Собираем полезные промпты и сервисы в одном месте.</span></div></div><div class="principle"><div class="principle-icon">${uiIcon('lightbulb')}</div><div><strong>Не боимся странных идей</strong><span>Иногда самый интересный результат начинается с абсурда.</span></div></div></div></section></div>`) }
   function notFound() { activeNav(''); return pageFrame('404 / НЕ НАШЛИ', 'Кажется, эта идея потерялась.', 'Такой страницы пока нет. Возможно, она ещё только ждёт своего эксперимента.', `<a class="button" href="#/">Вернуться на главную ↗</a>`) }
-  function render() { closeMenu(); updateSavedCount(); const r = route(); if (!r.length) { app.innerHTML = home(); return } if (r[0] === 'routes' && r.length === 1) { app.innerHTML = renderRoutes(); return } if (r[0] === 'route' && r[1]) { app.innerHTML = renderUseCaseRoute(r[1]); return } if (r[0] === 'experiments' && r.length === 1) { app.innerHTML = catalogPage('experiments'); bindCatalog('experiments'); return } if (r[0] === 'prompts') { app.innerHTML = catalogPage('prompts'); bindCatalog('prompts'); return } if (r[0] === 'tools') { app.innerHTML = catalogPage('tools'); bindCatalog('tools'); return } if (r[0] === 'tool' && r[1]) { app.innerHTML = renderToolDetail(r[1]); bindToolDetail(r[1]); return } if (r[0] === 'notes' && r.length === 1) { app.innerHTML = catalogPage('notes'); bindCatalog('notes'); return } if (r[0] === 'notes' && r[1]) { app.innerHTML = renderNote(r[1]); return } if (r[0] === 'experiment' && r[1]) { app.innerHTML = renderExperimentDetail(r[1]); return } if (r[0] === 'saved') { app.innerHTML = savedPage(); return } if (r[0] === 'about') { app.innerHTML = about(); return } app.innerHTML = notFound() }
+  function render() { closeMenu(); updateSavedCount(); const r = route(); if (!r.length) { app.innerHTML = home(); return } if (r[0] === 'experiments' && r.length === 1) { app.innerHTML = catalogPage('experiments'); bindCatalog('experiments'); return } if (r[0] === 'prompts') { app.innerHTML = catalogPage('prompts'); bindCatalog('prompts'); return } if (r[0] === 'tools') { app.innerHTML = catalogPage('tools'); bindCatalog('tools'); return } if (r[0] === 'tool' && r[1]) { app.innerHTML = renderToolDetail(r[1]); bindToolDetail(r[1]); return } if (r[0] === 'notes' && r.length === 1) { app.innerHTML = catalogPage('notes'); bindCatalog('notes'); return } if (r[0] === 'notes' && r[1]) { app.innerHTML = renderNote(r[1]); return } if (r[0] === 'experiment' && r[1]) { app.innerHTML = renderExperimentDetail(r[1]); return } if (r[0] === 'saved') { app.innerHTML = savedPage(); return } if (r[0] === 'about') { app.innerHTML = about(); return } app.innerHTML = notFound() }
   function bindCatalog(type) {
     const cfg = { experiments: { items: DATA.experiments, render: experimentCard, field: x => `${x.title} ${x.description} ${x.category} ${(x.tools || []).join(' ')}`, category: x => x.category }, prompts: { items: DATA.prompts, render: promptCard, field: x => `${x.title} ${x.description} ${x.body} ${x.category}`, category: x => x.category }, tools: { items: DATA.tools, render: toolCard, field: x => `${x.name} ${x.description} ${x.category} ${x.focus || ''} ${(x.tasks || []).join(' ')} ${(x.badge || '')}`, category: x => x.category }, notes: { items: DATA.notes, render: noteCard, field: x => `${x.title} ${x.description} ${x.category}`, category: x => x.category } }[type];
     let filter = 'Все';
