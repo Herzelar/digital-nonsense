@@ -457,28 +457,30 @@
     const kind=({'Универсальные помощники':'assistant','Разработка сайтов':'builder','Генерация изображений':'image','Генерация видео':'video','Музыка и звук':'audio'})[x.category]||'other';
     const host=(()=>{try{return new URL(x.url).hostname.replace(/^www\./,'')}catch{return x.url||''}})();
     const tasks=Array.isArray(x.tasks)?x.tasks:[];
-    const taskMarkup=tasks.slice(0,4).map(task=>`<span class="tool-task">${esc(task)}</span>`).join('');
+    const taskMarkup=tasks.slice(0,4).map(task=>`<span class="project-tool">${esc(task)}</span>`).join('');
     const index=String(Math.max(0,DATA.tools.findIndex(item=>item.id===x.id)+1)).padStart(2,'0');
-    return `<article class="card tool-card tool-card-v2 tool-card--${kind}">
-      <div class="tool-card-visual">
-        <div class="tool-card-grid" aria-hidden="true"></div>
-        <div class="tool-card-orbit tool-card-orbit-a" aria-hidden="true"></div>
-        <div class="tool-card-orbit tool-card-orbit-b" aria-hidden="true"></div>
-        <div class="tool-card-visual-top"><span class="tool-card-index"><i></i> TOOL / ${index}</span><span class="tool-card-visual-label">${esc(x.badge||'DIGITAL TOOLKIT')}</span></div>
-        ${saveButton('tools',x.id).replace('save-button','save-button tool-save')}
-        <div class="tool-brand-mark" aria-hidden="true">${toolLogoMarkup(x)}</div>
-        <div class="tool-card-visual-bottom"><span>${esc(host)}</span><span>READY TO EXPLORE ↗</span></div>
+    const focusMarkup=x.focus?`<div class="tool-project-focus"><span class="tool-project-focus-dot"></span><span>${esc(x.focus)}</span></div>`:'';
+    return `<article class="card project-card tool-project-card tool-project-card--${kind}">
+      <div class="project-visual tool-project-visual tool-project-visual--${kind}">
+        <div class="project-visual-grid" aria-hidden="true"></div>
+        <div class="tool-project-orbit tool-project-orbit-a" aria-hidden="true"></div>
+        <div class="tool-project-orbit tool-project-orbit-b" aria-hidden="true"></div>
+        <div class="project-visual-top"><span class="project-index"><i></i> AI TOOL / ${index}</span><span class="project-status tool-project-status">${esc(x.badge||x.category)}</span></div>
+        ${saveButton('tools',x.id).replace('save-button','save-button project-save tool-project-save')}
+        <span class="tool-project-logo-wrap" aria-hidden="true">${toolLogoMarkup(x)}</span>
+        <div class="project-visual-bottom"><span>DIGITAL NONSENSE / TOOLKIT</span><span>${esc(host)}</span></div>
       </div>
-      <div class="tool-card-content">
-        <div class="tool-card-meta"><span class="tag">${esc(x.category)}</span><span class="tool-use-label">${esc(x.label||'В каталоге')}</span></div>
+      <div class="project-card-content tool-project-content">
+        <div class="project-card-meta"><span class="tag">${esc(x.category)}</span><span class="project-date">${esc(x.label||'ИИ-инструмент')}</span></div>
         <h3>${esc(x.name)}</h3>
-        <p class="tool-description">${esc(x.description)}</p>
-        ${x.focus?`<div class="tool-focus"><span class="tool-focus-dot"></span><span>${esc(x.focus)}</span></div>`:''}
-        ${taskMarkup?`<div class="tool-tasks"><span class="tool-tasks-label">ПОДХОДИТ ДЛЯ</span><div class="tool-task-list">${taskMarkup}</div></div>`:''}
-        <div class="tool-card-actions"><a class="tool-details-button" href="#/tool/${esc(x.id)}">Подробнее <span aria-hidden="true">→</span></a><a class="tool-visit-button" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span>Открыть сервис</span><span aria-hidden="true">↗</span></a></div>
+        <p class="project-description">${esc(x.description)}</p>
+        ${focusMarkup}
+        ${taskMarkup?`<div class="project-tools tool-project-tasks">${taskMarkup}</div>`:''}
+        <div class="project-card-actions tool-project-actions"><a class="project-launch" href="#/tool/${esc(x.id)}"><span>Подробнее</span><span aria-hidden="true">→</span></a><a class="tool-project-visit" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span>Открыть сервис</span><span aria-hidden="true">↗</span></a></div>
       </div>
     </article>`
   }
+
   function noteCard(x){
     const categoryClass=NOTE_CATEGORY_CLASSES[x.category]||'history';
     const categoryIcon=x.categoryIcon||NOTE_CATEGORY_ICONS[x.category]||NOTE_CATEGORY_ICONS['История создания'];
