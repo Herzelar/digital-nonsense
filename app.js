@@ -450,11 +450,8 @@
   }
   function toolLogoMarkup(x){
     const fallback=esc(x.icon||String(x.name||'?').slice(0,1));
-    const rawLogo=String(x.logo||'').trim().replace(/\\/g,'/').replace(/^\.\//,'').replace(/^\/+/, '');
-    if(!rawLogo)return `<span class="tool-logo-fallback">${fallback}</span>`;
-    // Keep repository assets relative to the GitHub Pages project root.
-    const logoSrc=rawLogo.startsWith('assets/')?`./${rawLogo}`:rawLogo;
-    return `<img class="tool-logo-img" src="${esc(logoSrc)}" alt="${esc(x.name||'Логотип сервиса')}" width="88" height="88" loading="eager" decoding="sync" fetchpriority="high" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="tool-logo-fallback" hidden aria-hidden="true">${fallback}</span>`;
+    if(!x.logo)return `<span class="tool-logo-fallback">${fallback}</span>`;
+    return `<img class="tool-logo-img" src="./${esc(String(x.logo).replace(/^\.\//,''))}" alt="" width="88" height="88" loading="eager" decoding="async" draggable="false" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="tool-logo-fallback" hidden aria-hidden="true">${fallback}</span>`;
   }
   function toolCard(x){
     const kind=({'Универсальные помощники':'assistant','Разработка сайтов':'builder','Генерация изображений':'image','Генерация видео':'video','Музыка и звук':'audio'})[x.category]||'other';
@@ -479,7 +476,7 @@
         <p class="project-description">${esc(x.description)}</p>
         ${focusMarkup}
         ${taskMarkup?`<div class="project-tools tool-project-tasks">${taskMarkup}</div>`:''}
-        <div class="project-card-actions tool-project-actions"><a class="project-launch" href="#/tool/${esc(x.id)}"><span>Подробнее</span><span aria-hidden="true">→</span></a><a class="tool-project-visit" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" aria-label="Открыть сервис ${esc(x.name)} в новой вкладке" title="Открыть сервис"><span aria-hidden="true">↗</span></a></div>
+        <div class="project-card-actions tool-project-actions"><a class="project-launch" href="#/tool/${esc(x.id)}"><span>Подробнее</span><span aria-hidden="true">→</span></a><a class="tool-project-visit" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span>Открыть сервис</span><span aria-hidden="true">↗</span></a></div>
       </div>
     </article>`
   }
@@ -816,7 +813,7 @@
     }
     if(block.type==='checklist')return `<ul class="note-checklist">${items.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>`;
     if(block.type==='callout')return `<aside class="note-callout"><strong>${esc(block.title||'Важно')}</strong><p>${text}</p></aside>`;
-    if(block.type==='code')return `<div class="note-code-block"><div class="note-code-head"><span>${esc(block.label||'ШАБЛОН')}</span><button class="small-button primary" type="button" data-copy-note-code="${index}">⧉ Скопировать</button></div><pre><code>${text}</code></pre></div>`;
+    if(block.type==='code')return `<section class="note-code-block" aria-label="${esc(block.label||'Пример для копирования')}"><div class="note-code-head"><span>${esc(block.label||'ШАБЛОН')}</span><button class="small-button primary note-copy-button" type="button" data-copy-note-code="${index}" aria-label="Скопировать ${esc(block.label||'пример')}"><span aria-hidden="true">⧉</span><span>Скопировать</span></button></div><pre tabindex="0"><code>${text}</code></pre></section>`;
     if(block.type==='links')return `<ul class="note-link-list">${items.map(item=>{const url=String(item.url||'');if(!/^https?:\/\//i.test(url))return '';return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(item.label||url)} ↗</a></li>`}).join('')}</ul>`;
     return '';
   }
@@ -827,7 +824,7 @@
     const body=(Array.isArray(x.body)?x.body:[]).map((block,index)=>renderNoteBodyBlock(block,index)).join('');
     const cta=x.cta&&x.cta.url?`<a class="button" href="${esc(x.cta.url)}" target="_blank" rel="noopener noreferrer">${esc(x.cta.label||'Открыть ссылку ↗')}</a>`:x.url?`<a class="button" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Открыть эксперимент ↗</a>`:'';
     const kicker=`ЗАМЕТКИ / ${String(x.category||'ЛАБОРАТОРИЯ').toUpperCase()}`;
-    return pageFrame(kicker,esc(x.title),esc(x.description),`<div class="article-layout"><article class="article-card"><div class="note-meta"><span>${formatDate(x.date)}</span><span>${esc(x.readTime)}</span><span>${esc(x.category)}</span></div>${body}${cta}</article><aside class="article-aside"><h3>Из лаборатории</h3><p>Практические инструкции, разборы и личные выводы из экспериментов с ИИ. Сохраняй то, что пригодится в следующем проекте.</p><a class="text-link" href="#/notes">← Все заметки</a></aside></div>`);
+    return pageFrame(kicker,esc(x.title),esc(x.description),`<div class="article-layout note-article-layout"><article class="article-card note-article-card"><div class="note-meta"><span>${formatDate(x.date)}</span><span>${esc(x.readTime)}</span><span>${esc(x.category)}</span></div><div class="note-article-body">${body}${cta}</div></article><aside class="article-aside"><h3>Из лаборатории</h3><p>Практические инструкции, разборы и личные выводы из экспериментов с ИИ. Сохраняй то, что пригодится в следующем проекте.</p><a class="text-link" href="#/notes">← Все заметки</a></aside></div>`);
   }
   function savedPage(){activeNav('');const groups=[['experiments','Эксперименты',DATA.experiments,experimentCard],['prompts','Промпты',DATA.prompts,promptCard],['tools','Инструменты',DATA.tools,toolCard]];let html='';groups.forEach(([type,label,items,render])=>{const matches=items.filter(x=>isSaved(type,x.id));if(matches.length)html+=`<section class="section"><div class="section-heading"><div><span class="eyebrow">ИЗБРАННОЕ</span><h2>${label}</h2></div></div><div class="grid">${matches.map(render).join('')}</div></section>`});return pageFrame('ВАША КОЛЛЕКЦИЯ','Избранное','Сохраняй проекты и промпты, к которым хочется вернуться.',html||emptyState('♡','Пока ничего не сохранено','Нажимай на сердечко в карточках, чтобы собрать свою коллекцию.'))}
   function about(){activeNav('');return pageFrame('О ПРОЕКТЕ','Цифровое баловство — лаборатория цифровых экспериментов.','Здесь мы проверяем, что можно создать с помощью искусственного интеллекта. Делаем сайты, веб-приложения, изображения, видео и другие цифровые проекты.',`<div class="about-grid"><section class="about-panel"><h2>Не просто читаем — пробуем.</h2><p>«Цифровое баловство» — авторская площадка для экспериментов с нейросетями и цифровыми инструментами. Здесь появляются реальные разработки, полезные находки, промпты и истории о том, что получилось, а что пришлось переделывать.</p><p>Главная идея простая: интересную задумку можно попробовать воплотить, даже если раньше ты не занимался разработкой профессионально.</p><a class="button" href="https://t.me/digital_nonsense" target="_blank" rel="noopener noreferrer">Зайти в Telegram ↗</a></section><section class="about-panel"><h2>Принципы лаборатории</h2><div class="principle-list"><div class="principle"><div class="principle-icon">🧪</div><div><strong>Экспериментируем</strong><span>Проверяем идеи на практике, а не только обсуждаем их.</span></div></div><div class="principle"><div class="principle-icon">🛠️</div><div><strong>Показываем процесс</strong><span>Рассказываем об инструментах, решениях и ошибках.</span></div></div><div class="principle"><div class="principle-icon">🧠</div><div><strong>Делимся находками</strong><span>Собираем полезные промпты и сервисы в одном месте.</span></div></div><div class="principle"><div class="principle-icon">✳</div><div><strong>Не боимся странных идей</strong><span>Иногда самый интересный результат начинается с абсурда.</span></div></div></div></section></div>`)}
