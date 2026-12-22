@@ -473,11 +473,48 @@
       return numberB-numberA;
     });
   }
+  // Выбирает случайные карточки для главной, не изменяя исходный массив.
+  // В пределах вкладки старается не повторять одну и ту же тройку при следующем открытии главной.
+  function randomHomeSample(items, storageKey, count=3){
+    const source=Array.isArray(items)?items.slice():[];
+    if(!source.length)return [];
+    const size=Math.min(count,source.length);
+    let previousSignature='';
+    try{previousSignature=window.sessionStorage?.getItem(storageKey)||''}catch(_error){}
+    const shuffle=()=>{
+      const copy=source.slice();
+      for(let i=copy.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [copy[i],copy[j]]=[copy[j],copy[i]];
+      }
+      return copy;
+    };
+    let shuffled=[];
+    let selected=[];
+    let signature='';
+    for(let attempt=0;attempt<8;attempt++){
+      shuffled=shuffle();
+      selected=shuffled.slice(0,size);
+      signature=selected.map(item=>String(item.id??item.title??item.name??'' )).sort().join('|');
+      if(signature!==previousSignature||source.length<=size)break;
+    }
+    // Защита от крайне маловероятного совпадения после нескольких случайных попыток.
+    if(signature===previousSignature&&source.length>size){
+      const used=new Set(selected.map(item=>String(item.id??item.title??item.name??'')));
+      const replacement=shuffled.slice(size).find(item=>!used.has(String(item.id??item.title??item.name??'')));
+      if(replacement)selected[size-1]=replacement;
+      signature=selected.map(item=>String(item.id??item.title??item.name??'' )).sort().join('|');
+    }
+    try{window.sessionStorage?.setItem(storageKey,signature)}catch(_error){}
+    return selected;
+  }
   function home(){
     activeNav('home');
     const latestExperiments=newestFirst(DATA.experiments);
     const featured=latestExperiments.slice(0,3);
-    const prompts=DATA.prompts.slice(0,3);
+    const prompts=randomHomeSample(DATA.prompts,'dn-home-prompts-v1');
+    const tools=randomHomeSample(DATA.tools,'dn-home-tools-v1');
+    const notes=randomHomeSample(DATA.notes,'dn-home-notes-v1');
     const primary=latestExperiments[0]||null;
     const projectTitle=primary?esc(primary.title):'Первый цифровой эксперимент';
     const projectDescription=primary?esc(primary.description):'Небольшие идеи, которые превращаются в работающие проекты.';
@@ -554,12 +591,12 @@
 
       <section class="section home-section">
         <div class="section-heading"><div><span class="eyebrow">Что в арсенале</span><h2>Инструменты для экспериментов</h2><p>Сервисы, которые помогают придумывать, создавать и проверять цифровые проекты.</p></div><a class="text-link" href="#/tools">Весь каталог <span aria-hidden="true">↗</span></a></div>
-        <div class="grid">${DATA.tools.slice(0,3).map(toolCard).join('')}</div>
+        <div class="grid">${tools.map(toolCard).join('')}</div>
       </section>
 
       <section class="section home-section">
         <div class="section-heading"><div><span class="eyebrow">Заметки из лаборатории</span><h2>Что узнали по пути</h2><p>Истории создания, инструкции и выводы из реальных экспериментов.</p></div><a class="text-link" href="#/notes">Все заметки <span aria-hidden="true">↗</span></a></div>
-        <div class="grid">${newestFirst(DATA.notes).slice(0,3).map(noteCard).join('')}</div>
+        <div class="grid">${notes.map(noteCard).join('')}</div>
       </section>
 
       <section class="feature-strip feature-strip-v2"><div class="feature-icon">✳</div><div class="feature-copy"><span class="feature-kicker">ЕСТЬ ИДЕЯ?</span><h2>Давай проверим её вместе.</h2><p>Подписывайся на Telegram: там появляются новые эксперименты, закулисье разработки и идеи, которые ещё только ждут своего часа.</p></div><a class="button button-small" href="https://t.me/digital_nonsense" target="_blank" rel="noopener noreferrer">Перейти в канал <span aria-hidden="true">↗</span></a></section>
