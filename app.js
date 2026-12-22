@@ -483,18 +483,23 @@
     const categoryClass=NOTE_CATEGORY_CLASSES[x.category]||'history';
     const categoryIcon=x.categoryIcon||NOTE_CATEGORY_ICONS[x.category]||NOTE_CATEGORY_ICONS['История создания'];
     const noteIndex=String(Math.max(0,DATA.notes.findIndex(item=>item.id===x.id)+1)).padStart(2,'0');
-    return `<article class="card note-card note-card-v3 note-card--${categoryClass}">
-      <div class="note-card-visual">
-        <span class="note-card-overline">FIELD NOTES <i></i> ${noteIndex}</span>
-        <span class="note-card-orbit note-card-orbit-a" aria-hidden="true"></span><span class="note-card-orbit note-card-orbit-b" aria-hidden="true"></span>
-        <span class="note-category-icon-wrap"><img class="note-category-icon" src="${esc(categoryIcon)}" alt="" loading="lazy" decoding="async"></span>
-        <span class="note-card-category">${esc(x.category)}</span>
-        <span class="note-card-code">DIGITAL NONSENSE / JOURNAL</span>
+    return `<article class="card project-card note-project-card note-project-card--${categoryClass}">
+      <div class="project-visual note-project-visual note-project-visual--${categoryClass}">
+        <div class="project-visual-grid" aria-hidden="true"></div>
+        <div class="note-project-orbit note-project-orbit-a" aria-hidden="true"></div>
+        <div class="note-project-orbit note-project-orbit-b" aria-hidden="true"></div>
+        <div class="project-visual-top">
+          <span class="project-index"><i></i> ЗАМЕТКА / ${noteIndex}</span>
+          <span class="project-status note-project-status">${esc(x.category)}</span>
+        </div>
+        <span class="note-project-icon-wrap"><img class="note-project-icon" src="${esc(categoryIcon)}" alt="" loading="lazy" decoding="async"></span>
+        <div class="project-visual-bottom"><span>DIGITAL NONSENSE / NOTES</span><span>${esc(x.readTime||'ЧИТАТЬ')}</span></div>
       </div>
-      <div class="note-card-content">
-        <div class="note-card-meta"><span class="tag">${esc(x.category)}</span><span class="note-read-time">${esc(x.readTime)}</span></div>
-        <h3>${esc(x.title)}</h3><p>${esc(x.description)}</p>
-        <div class="note-card-footer"><span class="note-card-date">${formatDate(x.date)}</span><a class="note-card-action" href="#/notes/${esc(x.id)}">Читать заметку <span aria-hidden="true">↗</span></a></div>
+      <div class="project-card-content note-project-content">
+        <div class="project-card-meta"><span class="tag">${esc(x.category)}</span><span class="project-date">${formatDate(x.date)}</span></div>
+        <h3>${esc(x.title)}</h3>
+        <p class="project-description">${esc(x.description)}</p>
+        <div class="project-card-actions note-project-actions"><a class="project-launch" href="#/notes/${esc(x.id)}"><span>Читать заметку</span><span aria-hidden="true">↗</span></a></div>
       </div>
     </article>`;
   }
