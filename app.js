@@ -683,7 +683,6 @@
       <summary class="tool-task-finder-heading">
         <div><span class="tool-task-finder-overline">БЫСТРЫЙ ПОДБОР</span><h2 id="tool-task-finder-title">Что хочешь сделать?</h2></div>
         <span class="tool-task-finder-mark" aria-hidden="true">${uiIcon('sliders')}</span>
-        <span class="catalog-accordion-chevron" aria-hidden="true"></span>
       </summary>
       <div class="tool-task-finder-content">
         <p class="tool-task-finder-description">Выбери задачу — покажем инструменты, которые могут помочь.</p>
@@ -700,7 +699,6 @@
       <summary class="prompt-studio-top">
         <div><span class="prompt-studio-overline">PROMPT LAB / CONSTRUCTOR</span><h2 id="prompt-studio-title">Собери свой промпт</h2></div>
         <div class="prompt-studio-mark" aria-hidden="true">${uiIcon('blocks')}</div>
-        <span class="catalog-accordion-chevron" aria-hidden="true"></span>
       </summary>
       <div class="prompt-studio-content">
         <p class="prompt-studio-description">Опиши задачу и добавь контекст — конструктор соберёт аккуратную структуру запроса, которую можно скопировать в любой ИИ-сервис.</p>

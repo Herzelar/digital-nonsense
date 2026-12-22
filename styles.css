@@ -6290,41 +6290,30 @@ body {
   margin: 0
 }
 
-.catalog-accordion-chevron {
-  position: relative;
-  z-index: 1;
-  width: 30px;
-  height: 30px;
-  flex: 0 0 30px;
-  margin-left: 2px;
-  border: 1px solid rgba(145, 177, 223, .2);
-  border-radius: 9px;
-  background: rgba(255, 255, 255, .035);
-  transition: transform .22s ease, background .22s ease, border-color .22s ease
+/* Right-side section icons replace the generic plus toggle. */
+.tool-task-finder-mark,
+.prompt-studio-mark {
+  margin-left: auto;
+  transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 
-.catalog-accordion-chevron:before,
-.catalog-accordion-chevron:after {
-  content: "";
-  position: absolute;
-  left: 9px;
-  top: 13px;
-  width: 10px;
-  height: 1.5px;
-  border-radius: 2px;
-  background: #b9d7fa;
-  transition: transform .22s ease
+.tool-task-finder-mark .ui-symbol,
+.prompt-studio-mark .ui-symbol {
+  display: block;
 }
 
-.catalog-accordion-chevron:after {
-  transform: rotate(90deg)
+.tool-task-finder[open]>.tool-task-finder-heading .tool-task-finder-mark {
+  transform: scale(1.05);
+  background: linear-gradient(145deg, rgba(89, 162, 255, .24), rgba(150, 120, 255, .22));
+  border-color: rgba(117, 183, 255, .48);
+  box-shadow: 0 0 24px rgba(105, 143, 255, .16);
 }
 
-.tool-task-finder[open]>summary .catalog-accordion-chevron,
-.prompt-studio[open]>summary .catalog-accordion-chevron {
-  transform: rotate(45deg);
-  background: rgba(99, 157, 231, .12);
-  border-color: rgba(117, 183, 255, .38)
+.prompt-studio[open]>.prompt-studio-top .prompt-studio-mark {
+  transform: scale(1.05);
+  background: rgba(98, 159, 255, .17);
+  border-color: rgba(122, 180, 255, .46);
+  box-shadow: 0 0 24px rgba(105, 143, 255, .14);
 }
 
 .tool-task-finder-content,
@@ -6380,6 +6369,19 @@ body {
   }
 }
 
+@media(prefers-reduced-motion:reduce) {
+
+  .tool-task-finder-mark,
+  .prompt-studio-mark {
+    transition: none
+  }
+
+  .tool-task-finder-content,
+  .prompt-studio-content {
+    animation: none
+  }
+}
+
 @media(max-width:560px) {
   .tool-task-finder-heading {
     gap: 10px;
@@ -6396,12 +6398,6 @@ body {
     flex-basis: 36px;
     border-radius: 11px;
     font-size: 19px
-  }
-
-  .tool-task-finder-heading .catalog-accordion-chevron {
-    width: 28px;
-    height: 28px;
-    flex-basis: 28px
   }
 
   .tool-task-finder-content {
@@ -6430,28 +6426,8 @@ body {
     font-size: 19px
   }
 
-  .prompt-studio-top .catalog-accordion-chevron {
-    width: 28px;
-    height: 28px;
-    flex-basis: 28px
-  }
-
   .prompt-studio-content {
     margin-top: 14px
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-
-  .catalog-accordion-chevron,
-  .catalog-accordion-chevron:before,
-  .catalog-accordion-chevron:after {
-    transition: none
-  }
-
-  .tool-task-finder-content,
-  .prompt-studio-content {
-    animation: none
   }
 }
 
