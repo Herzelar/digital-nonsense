@@ -373,20 +373,39 @@
   function closeMenu(){nav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Открыть меню')}
   function pageFrame(kicker,title,description,content){return `<section class="page"><div class="page-heading"><span class="eyebrow">${esc(kicker)}</span><h1>${title}</h1><p>${description}</p></div>${content}</section>`}
   function saveButton(type,id){const on=isSaved(type,id);return `<button class="save-button ${on?'saved':''}" data-save-type="${type}" data-save-id="${esc(id)}" aria-label="${on?'Убрать из':'Добавить в'} избранное" title="${on?'Убрать из':'Добавить в'} избранное">${on?'♥':'♡'}</button>`}
+  const EXPERIMENT_COVERS = {
+    'mad-ideas':'assets/experiments/mad-ideas.svg',
+    'neon-overdrive':'assets/experiments/neon-overdrive.svg'
+  };
+  const NOTE_CATEGORY_ICONS = {
+    'История создания':'assets/notes/history.svg',
+    'Инструкции':'assets/notes/instructions.svg',
+    'Разборы':'assets/notes/reviews.svg',
+    'Личный опыт':'assets/notes/personal.svg'
+  };
+  const NOTE_CATEGORY_CLASSES = {
+    'История создания':'history',
+    'Инструкции':'instructions',
+    'Разборы':'reviews',
+    'Личный опыт':'personal'
+  };
   function experimentCard(x){
     const categoryClass=({'Генераторы':'generator','Сайты':'website','Веб-приложения':'app','Игры':'game','Видео и изображения':'media','Другие':'other'})[x.category]||'other';
     const statusClass=({'Готов':'ready','В разработке':'progress','Архив':'archived'})[x.status]||'other';
     const tools=Array.isArray(x.tools)?x.tools:[];
     const toolChips=tools.slice(0,3).map(tool=>`<span class="project-tool">${esc(tool)}</span>`).join('');
     const extraTools=tools.length>3?`<span class="project-tool project-tool-more">+${tools.length-3}</span>`:'';
-    return `<article class="card project-card">
+    const cover=x.cover||EXPERIMENT_COVERS[x.id]||'';
+    const hasCover=Boolean(cover);
+    const coverMarkup=hasCover?`<img class="project-cover" src="${esc(cover)}" alt="" loading="lazy" decoding="async"> <span class="project-cover-shade" aria-hidden="true"></span>`:'';
+    return `<article class="card project-card ${hasCover?'project-card--covered':''}">
       <div class="project-visual project-visual--${categoryClass}" aria-label="Превью проекта ${esc(x.title)}">
+        ${coverMarkup}
         <div class="project-visual-grid" aria-hidden="true"></div>
-        <div class="project-visual-orbit project-visual-orbit-a" aria-hidden="true"></div>
-        <div class="project-visual-orbit project-visual-orbit-b" aria-hidden="true"></div>
+        ${!hasCover?`<div class="project-visual-orbit project-visual-orbit-a" aria-hidden="true"></div><div class="project-visual-orbit project-visual-orbit-b" aria-hidden="true"></div>`:''}
         <div class="project-visual-top"><span class="project-index"><i></i> EXPERIMENT / ${esc(x.number)}</span><span class="project-status project-status--${statusClass}">${esc(x.status)}</span></div>
         ${saveButton('experiments',x.id).replace('save-button','save-button project-save')}
-        <div class="project-visual-art"><span class="project-art-halo"></span><span class="project-art-icon">${esc(x.icon||'✳')}</span><span class="project-art-label project-art-label-left">IDEA</span><span class="project-art-label project-art-label-right">AI / LAB</span></div>
+        ${!hasCover?`<div class="project-visual-art"><span class="project-art-halo"></span><span class="project-art-icon">${esc(x.icon||'✳')}</span><span class="project-art-label project-art-label-left">IDEA</span><span class="project-art-label project-art-label-right">AI / LAB</span></div>`:`<div class="project-cover-stamp"><span>${esc(x.category)}</span><b>DN / ${esc(x.number)}</b></div>`}
         <div class="project-visual-bottom"><span>DIGITAL NONSENSE</span><span>№ ${esc(x.number)}</span></div>
       </div>
       <div class="project-card-content">
@@ -460,7 +479,25 @@
       </div>
     </article>`
   }
-  function noteCard(x){return `<article class="card note-card"><div class="card-visual"><span class="visual-index">FIELD NOTES</span><span class="visual-symbol">✎</span><span class="visual-type">${esc(x.category)}</span></div><div class="card-body"><div class="card-topline"><span class="tag">${esc(x.category)}</span><span class="card-meta">${esc(x.readTime)}</span></div><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p><div class="card-footer"><span class="card-meta">${formatDate(x.date)}</span><a class="card-action" href="#/notes/${esc(x.id)}">Читать ↗</a></div></div></article>`}
+  function noteCard(x){
+    const categoryClass=NOTE_CATEGORY_CLASSES[x.category]||'history';
+    const categoryIcon=x.categoryIcon||NOTE_CATEGORY_ICONS[x.category]||NOTE_CATEGORY_ICONS['История создания'];
+    const noteIndex=String(Math.max(0,DATA.notes.findIndex(item=>item.id===x.id)+1)).padStart(2,'0');
+    return `<article class="card note-card note-card-v3 note-card--${categoryClass}">
+      <div class="note-card-visual">
+        <span class="note-card-overline">FIELD NOTES <i></i> ${noteIndex}</span>
+        <span class="note-card-orbit note-card-orbit-a" aria-hidden="true"></span><span class="note-card-orbit note-card-orbit-b" aria-hidden="true"></span>
+        <span class="note-category-icon-wrap"><img class="note-category-icon" src="${esc(categoryIcon)}" alt="" loading="lazy" decoding="async"></span>
+        <span class="note-card-category">${esc(x.category)}</span>
+        <span class="note-card-code">DIGITAL NONSENSE / JOURNAL</span>
+      </div>
+      <div class="note-card-content">
+        <div class="note-card-meta"><span class="tag">${esc(x.category)}</span><span class="note-read-time">${esc(x.readTime)}</span></div>
+        <h3>${esc(x.title)}</h3><p>${esc(x.description)}</p>
+        <div class="note-card-footer"><span class="note-card-date">${formatDate(x.date)}</span><a class="note-card-action" href="#/notes/${esc(x.id)}">Читать заметку <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </article>`;
+  }
   function formatDate(date){if(!date)return 'Без даты';const d=new Date(date+'T12:00:00');return d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})}
   function emptyState(icon,title,desc){return `<div class="empty-state"><div class="empty-icon">${icon}</div><h3>${title}</h3><p>${desc}</p></div>`}
   function pluralRu(value, one, few, many){const n=Math.abs(value)%100;const last=n%10;if(n>10&&n<20)return many;if(last>1&&last<5)return few;if(last===1)return one;return many}

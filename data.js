@@ -48,7 +48,8 @@ window.SITE_DATA = {
           "exampleText": "Сайт превращает все вкладки браузера, которые пользователь откладывает «на потом», в виртуальный музей. Каждая вкладка становится экспонатом с абсурдной табличкой: «Открыта в эпоху великого прокрастинирования». Можно устроить экскурсию, закрыть экспонаты или дать им вторую жизнь.",
           "exampleWhy": "знакомая привычка превращается в забавную метафору, а идею легко воплотить как интерактивную веб-страницу."
         }
-      ]
+      ],
+      "cover": "assets/experiments/mad-ideas.svg"
     },
     {
       "id": "neon-overdrive",
@@ -200,7 +201,8 @@ window.SITE_DATA = {
           "type": "fiction-note",
           "text": "Важно: NEON OVERDRIVE — вымышленный фестиваль и демонстрационный дизайн-концепт. Дата и место используются как часть сценария лендинга, это не реальное объявление о мероприятии."
         }
-      ]
+      ],
+      "cover": "assets/experiments/neon-overdrive.svg"
     }
   ],
   "prompts": [
@@ -709,7 +711,8 @@ window.SITE_DATA = {
           "text": "Генератор — только начало. Идея в том, чтобы постепенно развивать его: добавлять новые категории, менять механику, пробовать неожиданные сценарии и учитывать предложения читателей."
         }
       ],
-      "url": "https://herzelar.github.io/digital-playground/"
+      "url": "https://herzelar.github.io/digital-playground/",
+      "categoryIcon": "assets/notes/history.svg"
     },
     {
       "id": "neon-overdrive-story",
@@ -768,7 +771,8 @@ window.SITE_DATA = {
           "text": "Небольшой нюанс концепции: в названии фестиваля сохранён 2026 год, а обратный отсчёт настроен на 18 июля 2027 года. Это вымышленный демонстрационный проект, а не анонс реального мероприятия; при адаптации промпта под настоящее событие год и дату нужно согласовать."
         }
       ],
-      "url": "https://herzelar.github.io/neon-overdrive/"
+      "url": "https://herzelar.github.io/neon-overdrive/",
+      "categoryIcon": "assets/notes/history.svg"
     },
     {
       "id": "bolt-prompt-blueprint",
@@ -844,7 +848,8 @@ window.SITE_DATA = {
       "cta": {
         "label": "Открыть Bolt ↗",
         "url": "https://bolt.new/"
-      }
+      },
+      "categoryIcon": "assets/notes/instructions.svg"
     },
     {
       "id": "bolt-to-github-pages",
@@ -965,7 +970,8 @@ window.SITE_DATA = {
       "cta": {
         "label": "Открыть GitHub ↗",
         "url": "https://github.com/"
-      }
+      },
+      "categoryIcon": "assets/notes/instructions.svg"
     },
     {
       "id": "neon-overdrive-design-breakdown",
@@ -1060,7 +1066,8 @@ window.SITE_DATA = {
       "cta": {
         "label": "Посмотреть NEON OVERDRIVE ↗",
         "url": "https://herzelar.github.io/neon-overdrive/"
-      }
+      },
+      "categoryIcon": "assets/notes/reviews.svg"
     },
     {
       "id": "ai-landing-quality-checklist",
@@ -1126,7 +1133,8 @@ window.SITE_DATA = {
           "title": "Не путай демонстрацию с рабочим сервисом",
           "text": "Кнопка «Купить», форма «Отправить заявку» или окно бронирования сами по себе не подключают платёжную систему и сервер. Если сайт только показывает визуальный сценарий, прямо обозначь это. Доверие важнее иллюзии функциональности."
         }
-      ]
+      ],
+      "categoryIcon": "assets/notes/reviews.svg"
     },
     {
       "id": "ai-project-human-role",
@@ -1212,7 +1220,8 @@ window.SITE_DATA = {
       "cta": {
         "label": "Посмотреть NEON OVERDRIVE ↗",
         "url": "https://herzelar.github.io/neon-overdrive/"
-      }
+      },
+      "categoryIcon": "assets/notes/personal.svg"
     },
     {
       "id": "safe-ai-site-iterations",
@@ -1296,7 +1305,8 @@ window.SITE_DATA = {
           "type": "p",
           "text": "Безопасное обновление — это цикл: сохранить → ограничить задачу → сравнить изменения → проверить локально → опубликовать → проверить публичную версию. Чем меньше и понятнее изменение, тем легче найти причину проблемы и тем проще вернуться назад."
         }
-      ]
+      ],
+      "categoryIcon": "assets/notes/personal.svg"
     }
   ]
 };

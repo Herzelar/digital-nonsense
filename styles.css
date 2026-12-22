@@ -753,3 +753,58 @@ body{font-size:16px;line-height:1.62;-webkit-text-size-adjust:100%;text-size-adj
 .tool-aside-mark>.tool-logo-fallback{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.98);color:#152238;font-size:24px;text-shadow:none;}
 .tool-logo-img[hidden],.tool-logo-fallback[hidden]{display:none!important;}
 @media(max-width:780px){.tool-detail-brand>.tool-logo-img,.tool-detail-brand>.tool-logo-fallback{width:76px;height:76px;padding:11px;border-radius:19px;}}
+
+/* v3.2 — Card Design Refresh: illustrated experiments + category-led field notes */
+.project-card{border-color:rgba(137,164,220,.18);background:linear-gradient(155deg,rgba(18,29,51,.98),rgba(10,18,34,.99));box-shadow:0 12px 34px rgba(0,0,0,.13)}
+.project-card .project-visual{height:218px;isolation:isolate;background-color:#101a35}
+.project-card--covered .project-visual{background:#0b1229}
+.project-card--covered .project-cover{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.015);transition:transform .7s cubic-bezier(.2,.75,.2,1),filter .45s ease}
+.project-card--covered .project-cover-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(5,10,24,.52),transparent 28%,rgba(5,10,24,.06) 54%,rgba(5,10,24,.72)),linear-gradient(90deg,rgba(6,12,29,.18),transparent 45%,rgba(7,10,27,.16)}
+.project-card--covered .project-visual-grid{z-index:2;opacity:.13}
+.project-card--covered .project-visual-top,.project-card--covered .project-visual-bottom{z-index:4}
+.project-card--covered .project-visual-top{left:16px;right:16px;top:14px}
+.project-card--covered .project-visual-bottom{color:rgba(234,242,255,.75);text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.project-card--covered .project-visual:before{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse at 50% 52%,transparent 34%,rgba(6,12,28,.16) 100%);pointer-events:none}
+.project-card--covered .project-save{z-index:5}
+.project-cover-stamp{position:absolute;z-index:4;left:17px;bottom:39px;display:flex;align-items:center;gap:8px;max-width:calc(100% - 34px);padding:7px 10px;border:1px solid rgba(207,228,255,.22);border-radius:9px;background:rgba(7,14,31,.5);color:#e8f2ff;font:800 8px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.1em;backdrop-filter:blur(9px)}
+.project-cover-stamp span{color:#b5dfff}.project-cover-stamp b{color:#fff;font-weight:900}
+.project-card--covered:hover .project-cover{transform:scale(1.07);filter:saturate(1.12) contrast(1.03)}
+.project-card--covered .project-status{backdrop-filter:blur(10px)}
+.project-card-content{padding:19px 19px 17px}
+.project-card-content h3{font-size:19px;line-height:1.28}
+.project-description{min-height:56px;font-size:11px;line-height:1.72}
+.project-card-actions{margin-top:auto}
+
+.note-card-v3{display:flex;flex-direction:column;height:100%;border-color:rgba(142,160,220,.17);background:linear-gradient(155deg,rgba(19,29,51,.97),rgba(10,18,34,.99));box-shadow:0 12px 34px rgba(0,0,0,.12);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,background .25s ease}
+.note-card-v3:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--note-accent) 52%,transparent);box-shadow:0 22px 52px rgba(0,0,0,.28),0 0 28px color-mix(in srgb,var(--note-accent) 11%,transparent);background:linear-gradient(155deg,rgba(22,34,60,.99),rgba(11,19,37,.99))}
+.note-card-v3{--note-accent:#62D9FF;--note-secondary:#778BFF;--note-surface:#102A48}
+.note-card-v3.note-card--instructions{--note-accent:#C49AFF;--note-secondary:#7377FF;--note-surface:#2A1D4C}
+.note-card-v3.note-card--reviews{--note-accent:#FF83C7;--note-secondary:#A36BFF;--note-surface:#421E47}
+.note-card-v3.note-card--personal{--note-accent:#75E8B6;--note-secondary:#42A9E8;--note-surface:#153D3B}
+.note-card-visual{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;min-height:152px;overflow:hidden;background:radial-gradient(ellipse at 50% 65%,color-mix(in srgb,var(--note-accent) 20%,transparent),transparent 48%),linear-gradient(135deg,color-mix(in srgb,var(--note-surface) 82%,#09101f),#11172f 74%,#0b1326)}
+.note-card-visual:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(color-mix(in srgb,var(--note-accent) 11%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--note-accent) 11%,transparent) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(135deg,transparent 4%,#000 43%,transparent 100%);opacity:.38}
+.note-card-visual:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,10,24,.22),transparent 42%,rgba(5,10,24,.3))}
+.note-card-overline{position:absolute;top:14px;left:15px;display:flex;align-items:center;gap:7px;color:rgba(218,233,255,.64);font:800 8px/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.14em}
+.note-card-overline i{width:5px;height:5px;border-radius:50%;background:var(--note-accent);box-shadow:0 0 11px var(--note-accent)}
+.note-card-orbit{position:absolute;left:50%;top:57%;width:184px;height:76px;border:1px solid color-mix(in srgb,var(--note-accent) 40%,transparent);border-radius:50%;transform:translate(-50%,-50%) rotate(-24deg);opacity:.5;transition:transform .55s ease,opacity .35s ease}
+.note-card-orbit-b{width:142px;height:118px;border-color:color-mix(in srgb,var(--note-secondary) 44%,transparent);border-style:dashed;transform:translate(-50%,-50%) rotate(36deg);opacity:.33}
+.note-category-icon-wrap{position:relative;z-index:1;display:grid;place-items:center;width:82px;height:82px;border:1px solid color-mix(in srgb,var(--note-accent) 48%,transparent);border-radius:25px;background:linear-gradient(145deg,color-mix(in srgb,var(--note-accent) 15%,rgba(18,29,54,.94)),color-mix(in srgb,var(--note-secondary) 19%,rgba(16,23,47,.96)));box-shadow:0 16px 42px rgba(0,0,0,.28),0 0 30px color-mix(in srgb,var(--note-accent) 18%,transparent),inset 0 1px rgba(255,255,255,.11);transition:transform .38s ease,box-shadow .38s ease}
+.note-category-icon{display:block;width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 5px 12px color-mix(in srgb,var(--note-accent) 18%,transparent))}
+.note-card-category{position:absolute;right:14px;bottom:12px;max-width:55%;padding:5px 8px;border:1px solid color-mix(in srgb,var(--note-accent) 25%,transparent);border-radius:7px;background:rgba(7,13,28,.48);color:color-mix(in srgb,var(--note-accent) 78%,#fff);font-size:8px;font-weight:800;letter-spacing:.06em;backdrop-filter:blur(8px)}
+.note-card-code{position:absolute;left:15px;bottom:15px;color:rgba(211,227,249,.38);font:7px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.11em}
+.note-card-v3:hover .note-category-icon-wrap{transform:translateY(-5px) rotate(-5deg) scale(1.045);box-shadow:0 20px 48px rgba(0,0,0,.33),0 0 36px color-mix(in srgb,var(--note-accent) 24%,transparent)}
+.note-card-v3:hover .note-card-orbit-a{transform:translate(-50%,-50%) rotate(-12deg) scale(1.1);opacity:.8}
+.note-card-v3:hover .note-card-orbit-b{transform:translate(-50%,-50%) rotate(48deg) scale(1.08);opacity:.55}
+.note-card-content{display:flex;flex:1;flex-direction:column;padding:17px 18px 16px}
+.note-card-meta{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:12px}
+.note-card-v3 .tag{border-color:color-mix(in srgb,var(--note-accent) 27%,transparent);background:color-mix(in srgb,var(--note-accent) 8%,transparent);color:color-mix(in srgb,var(--note-accent) 75%,#fff)}
+.note-read-time{color:var(--muted2);font-size:9px;white-space:nowrap}
+.note-card-v3 h3{margin:0 0 8px;font-size:16px;line-height:1.35;letter-spacing:-.025em}
+.note-card-v3 p{display:-webkit-box;min-height:56px;margin:0 0 16px;overflow:hidden;color:var(--muted);font-size:11px;line-height:1.72;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.note-card-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.note-card-date{color:var(--muted2);font-size:9px}
+.note-card-action{display:inline-flex;align-items:center;gap:7px;color:color-mix(in srgb,var(--note-accent) 76%,#fff);font-size:10px;font-weight:850;white-space:nowrap;transition:gap .2s ease}
+.note-card-action:hover{gap:11px}
+@media(max-width:780px){.project-card .project-visual{height:198px}.note-card-visual{min-height:145px}}
+@media(max-width:560px){.project-card .project-visual{height:184px}.project-card-content{padding:16px}.project-card-content h3{font-size:17px}.project-description{min-height:0}.project-cover-stamp{left:13px;bottom:36px;font-size:7px}.note-card-visual{min-height:138px}.note-card-content{padding:15px}.note-card-v3 p{min-height:0}.note-category-icon-wrap{width:74px;height:74px;border-radius:22px}.note-category-icon{width:58px;height:58px}}
+@media(prefers-reduced-motion:reduce){.project-card--covered .project-cover,.note-card-v3,.note-category-icon-wrap,.note-card-orbit,.note-card-action{transition:none!important}.note-card-v3:hover,.note-card-v3:hover .note-category-icon-wrap{transform:none}}
