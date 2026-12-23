@@ -8851,3 +8851,72 @@ body {
     transform: none;
   }
 }
+
+
+/* Digital Nonsense 3.8.0 — YouTube channel links */
+.button-youtube {
+  background: linear-gradient(110deg, #ff626a, #e92f43);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(239, 54, 69, .17);
+  gap: 7px;
+}
+
+.button-youtube:hover {
+  box-shadow: 0 12px 30px rgba(239, 54, 69, .28);
+  filter: saturate(1.12);
+}
+
+.button-youtube svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  fill: currentColor;
+}
+
+.button-youtube .youtube-label {
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.button-youtube .youtube-external {
+  font-size: 10px;
+  opacity: .8;
+}
+
+.site-footer .footer-youtube {
+  color: #ff7a82;
+  font-weight: 800;
+}
+
+.site-footer .footer-youtube:hover {
+  color: #ffabb0;
+}
+
+@media(max-width:560px) {
+  .header-actions .button-youtube {
+    display: inline-flex;
+    width: 36px;
+    min-width: 36px;
+    height: 38px;
+    min-height: 38px;
+    padding: 0;
+    gap: 0;
+    border-radius: 11px;
+  }
+
+  .button-youtube svg {
+    width: 17px;
+    height: 17px;
+    flex-basis: 17px;
+  }
+
+  .button-youtube .youtube-label,
+  .button-youtube .youtube-external {
+    display: none;
+  }
+
+  .site-footer {
+    flex-wrap: wrap;
+  }
+}
