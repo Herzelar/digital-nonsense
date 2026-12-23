@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">AI Short: джип за самолётом</title><desc id="desc">Стилизованная неоновая иллюстрация самолёта и джипа в фантастическом полёте.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0a1022"/><stop offset=".55" stop-color="#171b3b"/><stop offset="1" stop-color="#251338"/></linearGradient>
+ <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#73f5ff"/><stop offset="1" stop-color="#2585ff"/></linearGradient>
+ <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff69b4"/><stop offset="1" stop-color="#9c5bff"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#83baff" stroke-opacity=".12"/></pattern>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/><rect width="1200" height="675" fill="url(#grid)"/>
+<circle cx="870" cy="210" r="180" fill="#fa2f9e" opacity=".10"/><circle cx="300" cy="490" r="220" fill="#00d7ff" opacity=".09"/>
+<path d="M0 530C210 470 375 515 560 450S930 350 1200 390" fill="none" stroke="#ff3eaa" stroke-opacity=".4" stroke-width="3" filter="url(#glow)"/>
+<path d="M0 575C260 520 400 570 620 485S990 420 1200 460" fill="none" stroke="#31dcff" stroke-opacity=".45" stroke-width="2"/>
+<g transform="translate(585 130) rotate(-8)" filter="url(#glow)">
+ <path d="M-235 84 35 39 265-16 188 36 60 73 238 113 253 133 25 109-88 148-105 140-52 99-229 101Z" fill="url(#cyan)" stroke="#c6fbff" stroke-width="4" stroke-linejoin="round"/>
+ <path d="m-48 90 66-108 31 8-14 107" fill="#1a3973" stroke="#a4f5ff" stroke-width="3"/>
+ <path d="m85 72 100-90 24 5-50 106" fill="#182d5e" stroke="#a4f5ff" stroke-width="3"/>
+ <path d="m-178 84 66-22 60 3-82 23" fill="#10264b" opacity=".9"/>
+</g>
+<g transform="translate(805 430) rotate(-10)" filter="url(#glow)">
+ <path d="M-170 4h52l38-60h130l52 60h50q24 0 24 24v54h-350Z" fill="url(#pink)" stroke="#ffd0f1" stroke-width="5" stroke-linejoin="round"/>
+ <path d="m-66-49-31 49h88v-49Zm67 0V0h88L50-49Z" fill="#12254b" stroke="#9deeff" stroke-width="4"/>
+ <path d="M-145 2h265" stroke="#ffe4f6" stroke-width="6"/>
+ <circle cx="-95" cy="78" r="31" fill="#0c1428" stroke="#9cefff" stroke-width="8"/><circle cx="105" cy="78" r="31" fill="#0c1428" stroke="#9cefff" stroke-width="8"/>
+ <circle cx="-95" cy="78" r="10" fill="#ffb0e4"/><circle cx="105" cy="78" r="10" fill="#ffb0e4"/>
+ <path d="M-205 35h42m230 0h44" stroke="#ff69b4" stroke-width="8" stroke-linecap="round"/>
+</g>
+<g fill="#d8faff" opacity=".8"><circle cx="155" cy="150" r="3"/><circle cx="310" cy="90" r="2"/><circle cx="1030" cy="115" r="3"/><circle cx="1080" cy="550" r="2"/><circle cx="425" cy="285" r="2"/><circle cx="190" cy="390" r="2"/></g>
+<g font-family="Arial,sans-serif" font-weight="800"><text x="62" y="82" fill="#9bdfff" font-size="19" letter-spacing="7">DIGITAL NONSENSE / VIDEO LAB</text><text x="62" y="605" fill="#fff" font-size="46" letter-spacing="1">ДЖИП ЗА САМОЛЁТОМ</text><text x="65" y="642" fill="#8bdcff" font-size="17" letter-spacing="5">AI SHORT · BEHIND THE SCENES</text></g>
+<rect x="22" y="22" width="1156" height="631" rx="25" fill="none" stroke="#8ecfff" stroke-opacity=".35" stroke-width="2"/>
+</svg>
